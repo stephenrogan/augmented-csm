@@ -67,7 +67,7 @@ This is a **data aggregation and formatting** skill. It pulls from across the sk
 | Churn analysis | CRM + churn post-mortems | Churn rate, root cause distribution, preventable vs. non-preventable |
 | Expansion | CRM + bi-expansion-detector | Expansion revenue, pipeline, conversion rate |
 | Health trajectory | bi-health-score | Portfolio-wide health trend, segment-level trends |
-| Segment analysis | bi-segment-trends | Outlier segments, emerging patterns |
+| Segment analysis | bi-segment-trends | Outlier segments, emerging patterns. Use released findings only. If any are still awaiting review, say how many and leave them out |
 | Process maturity | All operational skills | Automation rate, process execution rate, human override patterns |
 | Strategic recommendations | CSM leadership input (human-written) | Forward-looking priorities and resource needs |
 
@@ -163,6 +163,8 @@ The last two catch slow declines. Falls of 6%, 7% and 9% in three months never p
 | Manager Monthly narrative | Team data, trends, per-CSM breakdown | The story behind the numbers. "NRR down 0.3%" needs human context: is this a trend or a blip? What should leadership know? |
 | Leadership Quarterly strategy | Full portfolio data, segment trends, churn analysis | Strategic recommendations, resource requests, forward-looking priorities. The data is the evidence; leadership provides the strategy |
 | Board Summary framing | Financial metrics, trend data | How to position the quarter. What to highlight, what to contextualise, what narrative to provide |
+
+**Leadership review:** the Leadership Quarterly, the Board Summary and any ad-hoc report for CS leadership, the CRO, the CFO or anyone more senior are held until a CS manager or CS Ops has checked and released them, the same rule as ic-internal-notifier. If the CS leader is also the team's manager, they review it before it goes any further. If nobody has reviewed a report within 4 working hours, remind the reviewer. Never release it automatically. Review is for accuracy, not for hiding bad news.
 
 ## Confidence and Limitations
 

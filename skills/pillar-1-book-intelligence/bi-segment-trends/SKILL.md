@@ -93,6 +93,7 @@ Produce a structured portfolio segment report with drill-down capability.
 ```json
 {
   "report_date": "2026-03-10",
+  "review": { "status": "awaiting_review", "reviewer": "CS Ops", "released_by": null, "released_at": null },
   "portfolio_summary": {
     "total_accounts": 342,
     "total_arr": 28500000,
@@ -126,6 +127,7 @@ Produce a structured portfolio segment report with drill-down capability.
     {
       "segment": "mid-market / 7-18mo tenure",
       "alert_type": "health_declining_faster_than_portfolio",
+      "review": { "status": "awaiting_review", "reviewer": "Manager, mid-market", "released_by": null, "released_at": null },
       "evidence": "Median health dropped 6 points in 4 weeks vs. portfolio drop of 2 points",
       "hypothesis": "Recent onboarding cohort underperforming. Investigate onboarding process changes."
     }
@@ -135,14 +137,18 @@ Produce a structured portfolio segment report with drill-down capability.
 
 ## Handoff to Human
 
-This skill surfaces to VP/Director-level CS leadership, not individual CSMs.
+This skill's findings are for VP/Director-level CS leadership, not individual CSMs. Every report and alert goes to a reviewer first. None of them go straight to leadership.
 
-| Output | Audience | Urgency |
-|--------|----------|---------|
-| Outlier segment alerts | VP/Director of CS | Within current reporting cycle |
-| Cohort divergence alerts | VP/Director of CS + CS Ops | Same week (may indicate systemic process issue) |
-| Churn spike alerts | VP/Director of CS + CRO/CFO | Same day if spike is material to NRR forecast |
-| Regular segment report | CS leadership team | Weekly/bi-weekly digest |
+| Output | Reviewer | Audience once released | Urgency |
+|--------|----------|------------------------|---------|
+| Outlier segment alerts | Manager of the segment's accounts | VP/Director of CS | Within current reporting cycle |
+| Cohort divergence alerts | CS Ops | VP/Director of CS | Same week (may indicate systemic process issue) |
+| Churn spike alerts | Manager of the segment's accounts | VP/Director of CS + CRO/CFO | Same day if spike is material to NRR forecast |
+| Regular segment report | CS Ops | CS leadership team | Weekly/bi-weekly digest |
+
+If a segment covers several managers' accounts, CS Ops reviews it. If there is no CS Ops team, name one manager as the reviewer before the first run. In a small team where the CS leader is also the manager, they are the reviewer, and nothing goes to the CRO, the CFO or anyone else until they release it.
+
+**Leadership review:** anything for CS leadership, the CRO, the CFO or anyone more senior is held until the reviewer has checked it and released it, the same rule as ic-internal-notifier. This includes reports a leader asked for directly: tell them it is being checked. The reviewer checks the sample size, whether one large account is skewing the segment, and that each hypothesis is worded as a hypothesis. If nobody has reviewed it within 4 working hours (1 hour for a churn spike), remind the reviewer. Never release it automatically. Review is for accuracy, not for hiding bad news. Log who released it and when. Suppress it only if it is wrong or based on stale data, and log the reason.
 
 The human validates hypotheses, investigates root causes, and decides on portfolio-level interventions (process changes, resource reallocation, segment-specific strategies).
 
@@ -165,9 +171,10 @@ The human validates hypotheses, investigates root causes, and decides on portfol
 - CRM churn and revenue data (for trailing churn rate and NRR)
 
 **Downstream consumers:**
-- CS leadership reporting
+- `cc-report-generator` (released findings only)
+- CS leadership reporting (after review)
 - CS strategy and capacity planning
-- Board/investor reporting (NRR trends by segment)
+- Board/investor reporting (NRR trends by segment, after review)
 
 ## References
 

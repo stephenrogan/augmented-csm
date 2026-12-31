@@ -1,5 +1,7 @@
 # Report Templates
 
+Both reports are held until the reviewer named in `SKILL.md` has checked and released them.
+
 ## Weekly CS Leadership Report
 1. Portfolio health summary (1 paragraph)
 2. Outlier segments (table)
