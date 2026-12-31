@@ -34,9 +34,11 @@ Count T-180 to T-14 back from the decision date, not from the renewal date. With
 | T-90 | 90 days | Active renewal phase begins. Increase check-in cadence (via lo-check-in-scheduler). Generate renewal prep brief. Alert CSM to begin renewal planning |
 | T-60 | 60 days | Renewal conversation expected. Flag if no renewal activity logged in CRM. Generate commercial context brief |
 | T-30 | 30 days | Escalation check. If renewal is not in progress (no CRM stage advancement), alert CSM + manager |
-| T-14 | 14 days | Final check. If renewal is not confirmed, escalate to CS leadership |
+| T-14 | 14 days | Final check. If renewal is not confirmed, alert CSM + manager the same day, then CS leadership (after review) |
 | Notice date | 0 days | If the contract has a notice date, record whether the customer gave notice. If they did, classify as Critical and alert CSM + manager the same day. If they did not, continue to T-0 |
 | T-0 | Renewal date | Outcome tracking. Was the account renewed, churned, or extended? Log outcome and trigger post-renewal workflow |
+
+**Leadership review:** anything for CS leadership or the CRO is held until the CSM or manager has checked it and released it, the same rule as ic-internal-notifier. If nobody has reviewed it within 4 working hours, remind the manager. Never release it automatically. Review is for accuracy, not for hiding bad news.
 
 ## Core Execution Logic
 

@@ -150,7 +150,7 @@ Produce a daily summary for the CSM:
 
 | Signal Type | Routing | Urgency |
 |-------------|---------|---------|
-| Champion departure | Direct alert to CSM + notification to CS leadership | Immediate |
+| Champion departure | Direct alert to CSM + manager, then CS leadership (after review) | Immediate |
 | Competitive displacement signal | Direct alert to CSM | Immediate |
 | P1 support escalation | Direct alert to CSM | Same day |
 | Health score rapid decline | Direct alert to CSM | Same day |
@@ -159,6 +159,8 @@ Produce a daily summary for the CSM:
 | Customer complaint, downsizing, missed onboarding date, long-open P2, unanswered quote | Direct alert to CSM | Same day |
 | Unscored concern | Daily digest | Next business day |
 | Adoption plateau | Weekly digest | Weekly |
+
+**Leadership review:** anything for CS leadership or the CRO is held until the CSM or manager has checked it and released it, the same rule as ic-internal-notifier. If nobody has reviewed it within 1 hour, remind the manager. Never release it automatically. Review is for accuracy, not for hiding bad news.
 
 The human decides: investigate, escalate, trigger a save play, monitor, or dismiss. See `references/human-decision-guide.md`.
 

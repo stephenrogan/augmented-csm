@@ -76,6 +76,8 @@ Work from the bottom of the table up and use the first level that applies, so ea
 | Monthly | 30 days | 60 days | 90 days |
 | Quarterly | 90 days | 180 days | 270 days |
 
+**When a renewal is close** (120 days or fewer to the notice date, the last day the customer can give notice, or to the renewal date if there is no notice date or it has passed), expect contact with every Economic Buyer and Executive Sponsor at least monthly. They are Declining after 30 days and Gap after 60. Lost keeps the limit for their usual cadence, so nobody becomes Lost only because the renewal is close.
+
 ra-stakeholder-mapper uses the same limits.
 
 ### Step 4: Compute Per-Account Engagement Health
@@ -108,6 +110,7 @@ Aggregate contact-level health into an account-level engagement score:
 | Meeting cancellation pattern | 2+ meetings cancelled or no-showed by the same contact in 30 days | CSM alert: "[Contact] cancelled or missed 2+ meetings. Engagement is declining" |
 | Inbound engagement drop | Account's inbound ratio drops from >0.3 to <0.1 over 60 days | CSM alert: "[Account] has stopped initiating contact. All recent touchpoints are outbound" |
 | Champion cooling | Champion contact moves from Strong to Declining engagement health | CSM + manager alert: "Champion [name] engagement declining at [account]. [Specific metrics]" |
+| Budget holder out of contact | Economic Buyer in Gap or Lost when a renewal is close | CSM + manager alert: "[Contact] ([role]) at [account] was last contacted [X] days ago. The customer can give notice until [date]" |
 | Complete silence | Zero touchpoints across all channels for an account in 30+ days | CSM alert: "[Account] has had no engagement of any kind in [X] days. Investigate immediately" |
 
 ### Step 6: Generate Engagement Report
@@ -186,7 +189,7 @@ Aggregate contact-level health into an account-level engagement score:
 ## Dependencies
 
 **Required:**
-- CRM API (activity data, contact records)
+- CRM API (activity data, contact records, notice and renewal dates)
 - Calendar integration (meeting data)
 - Email integration (email activity data)
 

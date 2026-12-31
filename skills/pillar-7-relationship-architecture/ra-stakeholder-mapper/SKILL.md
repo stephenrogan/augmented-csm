@@ -71,6 +71,8 @@ For each contact, compare engagement recency to expected cadence. The limits do 
 | Monthly | 30 days | 60 days | 90 days |
 | Quarterly | 90 days | 180 days | 270 days |
 
+**When a renewal is close** (120 days or fewer to the notice date, the last day the customer can give notice, or to the renewal date if there is no notice date or it has passed), expect contact with every Economic Buyer and Executive Sponsor at least monthly. They are Cooling after 30 days and Gap after 60. Lost keeps the limit for their usual cadence, so nobody becomes Lost only because the renewal is close.
+
 ra-engagement-tracker uses the same limits.
 
 ### Step 4: Identify Structural Risks
@@ -82,7 +84,7 @@ Assess the stakeholder map for structural vulnerabilities:
 | Single-threaded | Only 1 contact with Active status. All others are Gap or Lost | Critical | Any change at the account (champion leaves, contact gets busy) puts the entire relationship at risk |
 | No economic buyer | No contact classified as Economic Buyer, or Economic Buyer is in Gap/Lost status | High | The renewal decision will be made by someone the CSM has not spoken to |
 | Champion cooling | Champion contact's status is Cooling or Gap | High | The primary relationship is weakening. Investigate before it becomes a departure |
-| No executive coverage | No Executive Sponsor exists in the contact map, or all are in Lost status | Medium | Investment lacks strategic air cover. Vulnerable to budget reallocation |
+| No executive coverage | No Executive Sponsor exists in the contact map, or all are in Lost status (Gap or Lost when a renewal is close) | Medium | Investment lacks strategic air cover. Vulnerable to budget reallocation |
 | Detractor unmanaged | A contact classified as Detractor exists with no recent engagement and no strategy documented | Medium | Detractors do not become neutral through neglect. They become more vocal |
 | Narrow coverage | All active contacts are in the same department or at the same level | Medium | Relationship is deep but not wide. A departmental reorg could sever the entire relationship |
 
@@ -180,7 +182,7 @@ Assess the stakeholder map for structural vulnerabilities:
 ## Dependencies
 
 **Required:**
-- CRM API (contact records, activity logs)
+- CRM API (contact records, activity logs, notice and renewal dates)
 - Calendar integration (meeting data)
 - Email integration (email engagement data)
 

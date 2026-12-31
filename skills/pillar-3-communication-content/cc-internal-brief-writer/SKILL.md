@@ -42,13 +42,13 @@ From bi-account-brief and other skills, select only what the audience needs:
 | Audience | Include | Exclude |
 |----------|---------|---------|
 | Engineering/Product | Usage data, support history, product context, technical details, feature requests | Revenue data, commercial strategy, relationship assessment |
-| Support leadership | Support history, technical details, customer impact, renewal date | Revenue data, commercial strategy, relationship assessment |
+| Support leadership | Support history, technical details, customer impact, notice and renewal dates | Revenue data, commercial strategy, relationship assessment |
 | CRO/CFO | ARR, renewal status, NRR impact, financial context, risk classification | Technical details, support ticket IDs, individual feature issues |
 | CS Leadership | Health trajectory, risk assessment, intervention plan, resource needs | Detailed technical context, individual ticket status |
 | Product Management | Adoption data, feature feedback, usage patterns, competitive context | Revenue details, relationship dynamics |
 | CSM Manager | Portfolio health, specific account deep-dives, CSM performance metrics, development discussion | Board-level financials, cross-functional details |
 
-**ARR rule:** briefs to Engineering, Product or Support show the renewal date and an account priority (high, medium or low), not ARR or any other revenue figure. This applies to the headline and every section. Include ARR only if the CSM approves it for that document.
+**ARR rule:** briefs to Engineering, Product or Support show the notice date (the last day the customer can give notice, if the contract has one), the renewal date and an account priority (high, medium or low), not ARR or any other revenue figure. This applies to the headline and every section. Include ARR only if the CSM approves it for that document.
 
 ### Step 3: Structure by Document Type
 
@@ -57,13 +57,13 @@ From bi-account-brief and other skills, select only what the audience needs:
 | Section | Content | Source |
 |---------|---------|--------|
 | Headline | One line: what is happening, to which customer, what is at stake | CSM input + CRM |
-| Account context | Account priority, health, renewal date, strategic importance. ARR only if the audience allows it | bi-account-brief |
+| Account context | Account priority, health, notice date and renewal date with days to each, strategic importance. ARR only if the audience allows it | bi-account-brief |
 | Issue timeline | Chronological reconstruction from first occurrence to now | Support platform + CSM input |
 | Customer impact | How the issue affects the customer's business (specific, quantified where possible) | CSM assessment + usage data |
 | Resolution attempts | Every prior attempt with outcome -- prevents the receiving team from re-trying failed approaches | Support platform + CSM input |
 | Specific ask | Not "please help" but "we need [specific action] by [specific date]" | CSM input |
 | Customer communication status | What the customer knows, what they expect, their current sentiment | CSM input |
-| Commercial context | Renewal proximity and account priority. For CS leadership, CRO or CFO: also ARR at risk and potential revenue impact | CRM + lo-renewal-manager |
+| Commercial context | Notice date, renewal date and account priority. For CS leadership, CRO or CFO: also ARR at risk and potential revenue impact | CRM + lo-renewal-manager |
 
 **Leadership Summary structure:**
 
@@ -115,8 +115,8 @@ Before delivering the brief:
   "audience": "Engineering -- Platform Team",
   "urgency": "high",
   "content": {
-    "headline": "API latency issue affecting Acme Corp -- P1 open 12 days, high-priority account, renewal in 67 days",
-    "account_context": { "priority": "high", "health": 58, "trend": "declining", "renewal_days": 67 },
+    "headline": "API latency issue affecting Acme Corp -- P1 open 12 days, high-priority account, can give notice until April 16 (37 days), renewal in 67 days",
+    "account_context": { "priority": "high", "health": 58, "trend": "declining", "notice_days": 37, "renewal_days": 67 },
     "timeline": [
       { "date": "2026-02-26", "event": "Customer reported API latency >3s on dashboard queries" },
       { "date": "2026-02-27", "event": "Support ticket #4521 opened, P2. Initial investigation: no server-side issue found" },
@@ -132,12 +132,12 @@ Before delivering the brief:
     ],
     "specific_ask": "Deploy the database query optimisation fix and confirm performance returns to <500ms for dashboard queries. Needed by March 14",
     "customer_comms_status": "Customer knows engineering has identified the root cause. They expect resolution this week. Sentiment is frustrated but patient -- patience will not extend past Friday",
-    "commercial_context": "High-priority account, renewal in 67 days. This issue is the primary risk factor for the renewal"
+    "commercial_context": "High-priority account. The customer can give notice until April 16 (37 days). Renewal in 67 days. This issue is the primary risk factor for the renewal"
   },
   "csm_input_required": [
     "Whether to share ARR with this team (left out by default)",
     "Recommended approach if the fix cannot be deployed by March 14",
-    "Whether to involve executive sponsor given renewal proximity"
+    "Whether to involve executive sponsor given 37 days to the notice date"
   ],
   "data_freshness": "all_current",
   "generated": "2026-03-10T14:00:00Z"

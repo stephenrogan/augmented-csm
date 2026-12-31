@@ -32,7 +32,9 @@ Pull all accounts with renewal dates in the next 180 days. For each, assemble:
 - Engagement pattern (from ra-engagement-tracker)
 - Renewal risk classification (from lo-renewal-manager: On Track / Watch / At Risk / Critical)
 - Expansion signals (from bi-expansion-detector -- renewals with expansion opportunity are a different conversation)
-- Contract details (ARR, term, auto-renewal clause, notice period)
+- Contract details (ARR, term, auto-renewal clause, notice date)
+
+**Decision date** = the notice date (the last day the customer can give notice) if the contract has one and it has not passed, otherwise the renewal date. Use the renewal date to choose which accounts are in the forecast. Use the decision date for every time limit below.
 
 ### Step 2: Assign Renewal Probability
 
@@ -42,8 +44,8 @@ Pull all accounts with renewal dates in the next 180 days. For each, assemble:
 |--------------------|-----------------|---------------------|---------------------|
 | On Track | 95% | +2% if health >85 and stable for 90+ days | -5% if any single risk signal present; -10% if engagement declining |
 | Watch | 75% | +10% if active save play showing health improvement | -10% per additional risk signal; -5% if usage declining; -15% if competitive signal |
-| At Risk | 45% | +15% if executive engaged and customer responding to intervention | -10% if competitive signal; -15% if champion departed; -10% if timeline <60 days with no progress |
-| Critical | 15% | +20% if customer explicitly willing to negotiate (not silent) | -10% if timeline <30 days; -15% if customer stated intent to leave |
+| At Risk | 45% | +15% if executive engaged and customer responding to intervention | -10% if competitive signal; -15% if champion departed; -10% if decision date <60 days away with no progress |
+| Critical | 15% | +20% if customer explicitly willing to negotiate (not silent) | -10% if decision date <30 days away; -15% if customer stated intent to leave |
 
 **Probability bounds**: Floor at 5% (even "certain" churns occasionally reverse). Cap at 98% (even "certain" renewals occasionally surprise).
 
@@ -71,10 +73,11 @@ Flag accounts where intervention could meaningfully change the forecast:
 
 | Category | Criteria | Why Actionable |
 |----------|----------|---------------|
-| Saveable At Risk | At Risk, renewal >60 days away, no competitive signal, root cause is addressable | Enough time and a path to resolution exists |
+| Saveable At Risk | At Risk, decision date >60 days away, no competitive signal, root cause is addressable | Enough time and a path to resolution exists |
+| At Risk, little time | At Risk, decision date 60 days away or less | The customer decides soon. CSM and manager agree the plan this week |
 | Critical but engaged | Critical, customer is still communicating and willing to discuss | Window is closing but customer has not fully disengaged |
 | Watch trending down | Watch, health declining for 2+ consecutive periods | Currently probable renewal, but trajectory suggests it may become At Risk without intervention |
-| Expansion at renewal | On Track with active expansion signal and renewal in next 90 days | Opportunity to convert a renewal into a growth event |
+| Expansion at renewal | On Track with active expansion signal and decision date in next 90 days | Opportunity to convert a renewal into a growth event |
 
 ### Step 5: Generate Forecast Report
 
@@ -107,7 +110,8 @@ Flag accounts where intervention could meaningfully change the forecast:
       "account": "Acme Corp",
       "arr": 85000,
       "renewal_date": "2026-05-15",
-      "days_remaining": 66,
+      "notice_date": null,
+      "days_to_decision": 66,
       "classification": "at_risk",
       "probability": 0.45,
       "category": "saveable_at_risk",

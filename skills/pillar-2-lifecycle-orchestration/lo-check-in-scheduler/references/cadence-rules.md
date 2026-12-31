@@ -9,7 +9,7 @@ Rules are evaluated in priority order. The highest-priority matching rule determ
 **Priority order (highest to lowest):**
 1. Active risk signal severity 4+ -- override to weekly
 2. Customer unresponsive (2+ missed) -- pause scheduling
-3. Renewal within 90 days -- increase by 1 tier
+3. Notice date (last day the customer can give notice) or renewal within 90 days, whichever comes first -- increase by 1 tier. Event-triggered accounts move to quarterly, or get one call before the notice date if quarterly would miss it
 4. Health score < 65 -- increase by 1 tier
 5. Expansion signal active -- add expansion touchpoint (does not change base cadence)
 6. Health score > 85 and stable for 60+ days -- decrease by 1 tier
