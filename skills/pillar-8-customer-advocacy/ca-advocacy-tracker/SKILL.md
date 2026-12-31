@@ -30,14 +30,16 @@ Score accounts for advocacy readiness using a composite of signals:
 
 | Signal | Weight | Source | Threshold |
 |--------|--------|--------|-----------|
-| NPS score 9-10 (Promoter) | 25% | Survey tool | Score must be from the last 180 days |
-| Health score sustained >85 | 25% | bi-health-score | Sustained for 90+ consecutive days -- not a one-time spike |
-| Quantifiable ROI evidence | 20% | pa-value-reporter | At least one measurable outcome the customer has confirmed |
+| NPS score 9-10 (Promoter) | 30% | Survey tool | Score must be from the last 180 days |
+| Health score sustained >85 | 30% | bi-health-score | Sustained for 90+ consecutive days -- not a one-time spike |
+| Quantifiable ROI evidence | 25% | pa-value-reporter | At least one measurable outcome the customer has confirmed |
 | Champion with high engagement | 15% | ra-stakeholder-mapper + ra-engagement-tracker | Champion in Active engagement status |
 | No open risk signals | Filter | bi-risk-detector | Any active risk signal disqualifies the account |
 | No unresolved P1/P2 tickets | Filter | Support platform | Active escalation disqualifies the account |
 
-**Advocacy readiness score**: Weighted sum of signals (0-100). Accounts scoring >70 are candidates.
+**Advocacy readiness score**: Weighted sum of signals (0-100). A signal earns its full weight if it meets the threshold and 0 if it does not. Accounts scoring >70 are candidates, so an account needs both the NPS and health signals plus at least one of the other two.
+
+If a signal has no data, score it 0 and list it as missing. Do not spread its weight across the others. Tell the CSM which missing signal would make the account a candidate.
 
 **Critical filter**: Never ask a customer to advocate if they have an unresolved issue, declining health, or active risk signal. This is absolute. No override, no exceptions. An advocacy ask on an unhappy customer does not just fail -- it actively damages the relationship and confirms to the customer that you do not understand their situation.
 

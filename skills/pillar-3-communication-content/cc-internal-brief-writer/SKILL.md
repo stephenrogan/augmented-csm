@@ -67,7 +67,7 @@ From bi-account-brief and other skills, select only what the audience needs:
 | Section | Content | Length |
 |---------|---------|--------|
 | Status line | Account name, health classification, one-word trajectory | 1 line |
-| Key numbers | ARR, health score, renewal date, days to renewal | 1 line |
+| Key numbers | ARR, health score, renewal date, notice date if the contract has one, days to each | 1 line |
 | Primary item | The single most important risk or opportunity | 2-3 sentences |
 | Recommended action | What leadership should do (if anything) | 1 sentence |
 

@@ -60,4 +60,4 @@ Three or more signals converging on one account is the strongest predictor of ne
 1. Pull the full account brief immediately
 2. Review all signals together -- is there a common root cause?
 3. Decide whether this requires a proactive outreach, an internal escalation, or both
-4. If the account is within 90 days of renewal, brief your manager today
+4. If the account is within 90 days of its notice date or renewal, brief your manager today

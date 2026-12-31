@@ -69,6 +69,8 @@ For each detected change, assess the impact on the account:
 | New hire (relevant role) | Potential new champion or economic buyer? Opportunity to build relationship? | Low (1) -- opportunity signal, not risk |
 | Reorg | Scope and relevance of restructuring to the product's stakeholder ecosystem | Variable -- depends on which roles and relationships are affected |
 
+**"Near renewal"** means 120 days or fewer to the notice date (the last day the customer can give notice), or to the renewal date if there is no notice date or it has passed.
+
 ### Step 5: Generate Alert
 
 ```json
@@ -91,6 +93,7 @@ For each detected change, assess the impact on the account:
   "impact_assessment": {
     "account_arr": 85000,
     "days_to_renewal": 112,
+    "days_to_notice": 82,
     "other_active_contacts": 2,
     "single_threaded_risk": false,
     "health_score": 72,

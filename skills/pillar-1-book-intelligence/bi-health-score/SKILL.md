@@ -46,10 +46,13 @@ Gather current-period data from each input source. If a source is unavailable or
 Convert raw metrics to a 0-100 scale using **segment-specific benchmarks**. Segment is defined by the account's tier, company size band, and contract age cohort.
 
 For each metric:
-1. Pull the segment benchmark (median, 25th percentile, 75th percentile) from `references/segment-benchmarks.md`
+1. Pull the segment benchmark (5th, 25th, 50th, 75th and 95th percentiles) from your benchmark dataset. `references/segment-benchmarks.md` defines the metrics and cohorts but contains no values -- you must supply them. Never estimate a benchmark
 2. Map the account's raw value to 0-100 where: 0 = segment bottom 5%, 50 = segment median, 100 = segment top 5%
 3. Use linear interpolation between benchmark points
 4. Cap at 0 and 100 -- do not extrapolate beyond bounds
+5. Invert the score (100 minus the score) for metrics where a higher value is worse: days between stakeholder touches, ticket volume, P1/P2 ratio, average resolution time
+
+If a metric has no benchmark, leave it out of its component and flag the gap. If no component can be scored, report "not scored" -- never 0 or Critical.
 
 ### Step 3: Compute Weighted Composite
 
@@ -93,6 +96,7 @@ Write the following to the CRM health object per account:
 - Trend direction per component (improving/stable/declining)
 - Risk driver flags (array of strings)
 - Data freshness flags (array of stale sources, if any)
+- Data gaps (array of metrics or components left out, if any)
 - Last computed timestamp
 
 ## Output Format
@@ -116,13 +120,14 @@ Write the following to the CRM health object per account:
   ],
   "data_freshness": {
     "stale_sources": [],
+    "data_gaps": [],
     "last_computed": "2026-03-10T08:00:00Z"
   }
 }
 ```
 
 **Weekly portfolio summary:**
-- Distribution histogram: accounts by health band (0-40 Critical, 41-65 At Risk, 66-80 Healthy, 81-100 Strong)
+- Distribution histogram: accounts by health band (0-40 Critical, above 40 to 65 At Risk, above 65 to 80 Healthy, above 80 Strong), plus the number not scored
 - Week-over-week movers: accounts that changed band
 - Top 5 largest score declines with driver breakdown
 
@@ -135,6 +140,7 @@ This skill surfaces data to humans. It does not make decisions. Handoff triggers
 | Composite drops below 65 | Surface to CSM with full component breakdown | Same day |
 | Any component below segment 25th percentile | Flag in daily digest with specific driver | Next business day |
 | Composite declines >10 points in 7 days | Alert CSM immediately with trend evidence | Immediate |
+| No score possible (no current data, or no benchmarks) | Alert CS Ops to supply the missing data | Within 48 hours |
 | Data staleness on >1 source for >14 days | Alert CS Ops to investigate integration | Within 48 hours |
 
 **What the human does with this:** Interprets the score in relationship context, decides whether to investigate or act, prioritises against other accounts. The score is an input to judgment, not a substitute for it.

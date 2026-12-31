@@ -39,7 +39,7 @@ Gather current data from every available source. If a source is unavailable, not
 | CRM - Notes | Last 3 CSM notes on the account |
 | Support Platform | Open tickets (count, severity, age), recent resolved tickets |
 | Product Analytics | Current key metrics snapshot (DAU/MAU, feature adoption, licence utilisation) |
-| Contract/Billing | ARR, contract end date, payment status, pricing tier |
+| Contract/Billing | ARR, contract end date, notice date, auto-renewal terms, payment status, pricing tier |
 | Call Transcripts | Summary of last call (if transcript integration available) |
 
 ### Step 2: Assemble into Structured Brief
@@ -50,7 +50,7 @@ Organise data into a scannable format optimised for quick consumption:
 - Account name
 - ARR
 - Health score + trend arrow
-- Days to renewal
+- Days to renewal, and days to the notice date (last day the customer can give notice) if the contract has one
 - Segment (tier / size / industry)
 - CSM name
 
@@ -86,7 +86,8 @@ Organise data into a scannable format optimised for quick consumption:
 
 **Attention Flags** (always at the bottom, highlighted):
 - Anything requiring decision or action, sorted by urgency
-- Data gaps or stale sources that affect brief reliability
+- Notice date within 60 days with the renewal not confirmed
+- Data gaps or stale sources that affect brief reliability, including a missing notice date
 
 ### Step 3: Format for Context
 
@@ -96,7 +97,7 @@ Adapt the brief based on the consumption context:
 |---------|------------------|
 | Pre-call prep | Emphasise recent activity, open items, and stakeholder last-touch. CSM needs conversation context |
 | QBR preparation | Emphasise usage metrics, health trends, and value delivered. CSM needs the story arc |
-| Renewal preparation | Emphasise commercial data, health trajectory, risk signals, and stakeholder map. CSM needs negotiation context |
+| Renewal preparation | Emphasise commercial data, notice date, health trajectory, risk signals, and stakeholder map. CSM needs negotiation context |
 | Escalation | Emphasise support history, risk signals, and timeline of deterioration. CSM needs the evidence chain |
 | Executive briefing | Condense to header + health summary + key risk/opportunity. Executive needs the headline, not the detail |
 | Manager review | Full brief with all sections. Manager needs the complete picture |
@@ -118,6 +119,7 @@ If context is not specified, default to the full format.
     "health_score": 72,
     "health_trend": "declining",
     "days_to_renewal": 67,
+    "days_to_notice": 37,
     "segment": "Mid-Market / Medium / Established",
     "csm": "Jane Doe"
   },
@@ -160,10 +162,11 @@ If context is not specified, default to the full format.
   ],
   "open_items": {
     "support_tickets": { "count": 2, "highest_severity": "P1", "oldest_days": 12 },
-    "renewal_status": "67 days out, no active renewal opportunity in CRM",
+    "renewal_status": "67 days to renewal, 37 days to notice date, no active renewal opportunity in CRM",
     "pending_actions": ["Follow up on API latency resolution", "Schedule QBR for March"]
   },
   "attention_flags": [
+    { "flag": "Notice date in 37 days and no renewal opportunity in CRM", "urgency": "high" },
     { "flag": "P1 ticket open 12 days -- resolution needed before QBR", "urgency": "high" },
     { "flag": "CFO last touched 85 days ago -- coverage gap ahead of renewal", "urgency": "medium" }
   ],

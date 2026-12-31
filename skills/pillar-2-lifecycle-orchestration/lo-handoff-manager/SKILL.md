@@ -58,7 +58,7 @@ This is a **documentation and coordination** skill. It compiles context, generat
 
 ### CS-to-Renewal Team Handoff
 
-**Trigger**: Account enters active renewal phase (T-90 or as defined by org structure)
+**Trigger**: Account enters active renewal phase (90 days before the notice date, or before renewal if there is none, or as defined by org structure)
 **From**: CSM
 **To**: Renewal manager or commercial team
 
@@ -67,7 +67,7 @@ This is a **documentation and coordination** skill. It compiles context, generat
 - Health trajectory over the contract period
 - Risk and expansion signals
 - Stakeholder map with commercial influence assessment
-- Contract history (current terms, previous negotiations, concessions)
+- Contract history (current terms, notice date, auto-renewal, previous negotiations, concessions)
 - CSM's renewal recommendation: renew as-is, expand, adjust terms, or risk mitigation needed
 
 ### Internal Escalation Handoff

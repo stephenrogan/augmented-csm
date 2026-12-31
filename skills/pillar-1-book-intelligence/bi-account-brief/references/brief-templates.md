@@ -9,7 +9,7 @@ Template variations for different consumption contexts. The Account Briefing Gen
 **Emphasis**: Recent activity, open items, stakeholder context, conversation history.
 
 **Structure**:
-1. Header block (account name, ARR, health, renewal date)
+1. Header block (account name, ARR, health, renewal date, notice date)
 2. Last interaction summary (what was discussed, what was committed)
 3. Open items (support tickets, pending actions, unresolved questions)
 4. Stakeholder context (who is on the call, their role, last engagement)
@@ -41,7 +41,7 @@ Template variations for different consumption contexts. The Account Briefing Gen
 **Emphasis**: Commercial data, health trajectory, risk signals, stakeholder map, negotiation context.
 
 **Structure**:
-1. Header block with commercial detail (ARR, contract terms, pricing tier, last expansion date)
+1. Header block with commercial detail (ARR, contract terms, notice date, auto-renewal, pricing tier, last expansion date)
 2. Health trajectory over the full contract period
 3. Value delivered (ROI data, usage growth, outcomes)
 4. Risk signals (anything that could affect the renewal conversation)
@@ -72,7 +72,7 @@ Template variations for different consumption contexts. The Account Briefing Gen
 **Emphasis**: Headline numbers, key risk or opportunity, recommended action.
 
 **Structure**:
-1. One-line summary: "[Account] is [health status] with [ARR] and [days] to renewal. [Key issue or opportunity in one sentence]."
+1. One-line summary: "[Account] is [health status] with [ARR] and [days] to renewal ([days] to the notice date). [Key issue or opportunity in one sentence]."
 2. Health score with trend
 3. Top risk or opportunity signal (one only -- the most important)
 4. Recommended executive action (if any)

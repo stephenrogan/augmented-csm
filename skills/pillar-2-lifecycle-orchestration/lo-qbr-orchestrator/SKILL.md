@@ -26,9 +26,11 @@ This is a **coordination and content generation** skill. It handles logistics an
 ### T-28 Days: Initiate
 
 1. Check QBR eligibility: account must be past onboarding (lifecycle stage = "Adopted" or later)
-2. Propose 3 date/time options based on CSM and primary customer contact availability
-3. Send scheduling request to customer with proposed times
-4. Create QBR project record in CRM
+2. Check the notice date (last day the customer can give notice), renewal date and any known departure date for a key contact. If one falls before or within 14 days after the target QBR date, tell the CSM and propose an earlier QBR
+3. If that leaves less than 28 days, shorten the schedule: do the T-28 and T-21 steps on the same day, and deliver content at least 2 business days before the QBR
+4. Propose 3 date/time options based on CSM and primary customer contact availability
+5. Send scheduling request to customer with proposed times
+6. Create QBR project record in CRM
 
 ### T-21 Days: Confirm and Coordinate
 

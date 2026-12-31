@@ -34,7 +34,7 @@ Listen for events from all pillar skills:
 | bi-expansion-detector | New expansion signal surfaced |
 | bi-competitive-intel | Competitive signal detected |
 | ra-stakeholder-change-detector | Champion departure, executive change, new hire |
-| lo-renewal-manager | Renewal risk classification change |
+| lo-renewal-manager | Renewal risk classification change, notice date approaching, notice given |
 | lo-sla-monitor | Commitment at risk of breach, commitment breached |
 | lo-milestone-tracker | Milestone missed, milestone achieved ahead of schedule |
 | lo-onboarding-orchestrator | Onboarding delay, onboarding complete |
@@ -51,6 +51,8 @@ Each event maps to a notification rule that defines recipient, channel, urgency,
 | Health below 65 | CSM manager | Slack | Same day | "[Account] health dropped to [score] (was [prior]). Driver: [top risk driver]. CSM: [name]" |
 | Health rapid decline (>10pts/7d) | CSM + manager | Slack | Immediate | "[Account] health declined [X] points in 7 days. Current: [score]. Investigate today" |
 | Renewal reclassified to At Risk/Critical | CS leadership + CRO | Slack + email | Same day | "[Account] renewal now [classification]. ARR: [amount]. Days to renewal: [days]. Top risk: [factor]" |
+| Notice date within 30 days, renewal not confirmed | CSM + manager | Slack | Same day | "[Account] can give notice until [date] ([days] days). ARR: [amount]. Renewal status: [status]. Owner: [name]" |
+| Customer gives notice | CSM + manager + CS leadership | Slack + email | Immediate | "[Account] gave notice on [date]. ARR: [amount]. Contract ends [date]. Owner: [name]" |
 | Champion departure | CSM + manager | Slack | Immediate | "Champion departure: [contact name] ([role]) at [account]. ARR: [amount]. Action needed: identify replacement" |
 | Competitive signal | CSM + manager | Slack | Immediate | "Competitive signal at [account]: [signal type]. Evidence: [summary]. CSM to assess and respond" |
 | P1 ticket opened | CSM | Slack | Immediate | "P1 ticket [ID] opened for [account]: [issue summary]" |
