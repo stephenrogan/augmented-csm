@@ -7,11 +7,11 @@
 4. Resolution attempts (what was tried, what was the outcome)
 5. Specific ask (what you need, by when)
 6. Customer communication status (what they know, what they expect)
-7. Commercial context (account priority, renewal date, risk level). Leave ARR out for Engineering, Product and Support unless the CSM approves it
+7. Commercial context (account priority, notice date, renewal date, risk level). Leave ARR out for Engineering, Product and Support unless the CSM approves it
 
 ## Leadership Summary
 1. One-line status
-2. ARR, health score, renewal date
+2. ARR, health score, notice date, renewal date
 3. Primary risk or opportunity
 4. Recommended executive action (if any)
 Length: 5-8 lines maximum.

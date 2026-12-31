@@ -145,7 +145,9 @@ Track the lifecycle to measure response effectiveness and time-to-response.
 | High (direct mention, evaluative) | Alert CSM + notify CS manager | Immediate |
 | Medium (behavioural or indirect) | Alert CSM | Same day |
 | Low (engagement decline only) | Include in risk digest | Next business day |
-| Any strength + notice date or renewal <90 days | Alert CSM + notify CS manager + CRO flag | Immediate |
+| Any strength + notice date or renewal <90 days | Alert CSM + notify CS manager, then CRO flag (after review) | Immediate |
+
+**Leadership review:** anything for CS leadership or the CRO is held until the CSM or manager has checked it and released it, the same rule as ic-internal-notifier. If nobody has reviewed it within 1 hour, remind the manager. Never release it automatically. Review is for accuracy, not for hiding bad news.
 
 See `references/human-decision-guide.md` for the response framework.
 

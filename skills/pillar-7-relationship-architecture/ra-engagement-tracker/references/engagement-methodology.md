@@ -17,3 +17,5 @@ Email (sent/received), calendar (meetings), calls (completed), support (ticket i
 
 ## Contact Limits
 Declining after 1x expected cadence, Gap after 2x, Lost after 3x (never before 90 days).
+
+Economic Buyer or Executive Sponsor, 120 days or fewer to the notice date or renewal: Declining after 30 days, Gap after 60, Lost as usual.

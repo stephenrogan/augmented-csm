@@ -41,7 +41,7 @@ Determine the category, severity, and routing target:
 Invoke cc-internal-brief-writer with escalation context. Every brief follows this structure:
 
 **Headline** (one line): What is happening, to which customer, and what is at stake.
-Example: "API latency issue affecting Acme Corp -- P1 open 12 days, high-priority account, renewal in 67 days"
+Example: "API latency issue affecting Acme Corp -- P1 open 12 days, high-priority account, can give notice until April 16 (37 days), renewal in 67 days"
 
 **Customer impact** (2-3 sentences): How this affects the customer's business. Not just "they are unhappy" but "their analytics team cannot run reports, costing them an estimated 4 hours per week in manual workarounds."
 
@@ -64,7 +64,7 @@ Example: "API latency issue affecting Acme Corp -- P1 open 12 days, high-priorit
 - Their current sentiment (patient, frustrated, threatening churn)
 
 **Commercial context** (when relevant):
-- Every team: renewal date and account priority (high, medium or low)
+- Every team: account priority (high, medium or low), renewal date, and notice date (the last day the customer can give notice) if the contract has one, with days to each
 - CS leadership, finance, CRO or CEO only: ARR, expansion pipeline and the financial impact of losing this account. Share these with Engineering, Product or Support only if the CSM approves it
 
 ### Step 3: Route and Confirm Receipt
