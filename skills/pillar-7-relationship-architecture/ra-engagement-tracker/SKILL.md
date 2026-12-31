@@ -60,13 +60,23 @@ For each contact in ra-stakeholder-mapper:
 
 For each contact, compare engagement metrics against the expected cadence for their stakeholder type (from ra-stakeholder-mapper):
 
+Work from the bottom of the table up and use the first level that applies, so each contact gets exactly one. If a contact has no set cadence, use 90 days. End users are not rated here.
+
 | Health Level | Criteria | Signal |
 |-------------|----------|--------|
 | Strong | Last touch within expected cadence. Trend stable or improving. Inbound ratio >0.3. Multi-channel | Relationship is active and reciprocal |
 | Adequate | Last touch within expected cadence but one or more secondary metrics weakening (declining trend, single-channel, low inbound) | Relationship is maintained but showing early signs of cooling |
-| Declining | Last touch within 1.5x expected cadence. Trend declining for 2+ consecutive periods. Or inbound ratio dropped to zero | Relationship is cooling. Not yet a gap but heading there without intervention |
-| Gap | Last touch >2x expected cadence | Contact is not being managed. Coverage has lapsed |
-| Lost | No engagement across any channel in 90+ days | Contact may have left, changed roles, or fully disengaged. Route to ra-stakeholder-change-detector for investigation |
+| Declining | Last touch more than 1x and up to 2x expected cadence. Or within cadence, but trend declining for 2+ consecutive periods or inbound ratio dropped to zero | Relationship is cooling. Not yet a gap but heading there without intervention |
+| Gap | Last touch more than 2x expected cadence, but not yet Lost | Contact is not being managed. Coverage has lapsed |
+| Lost | No engagement across any channel for more than 3x expected cadence, and for more than 90 days | Contact may have left, changed roles, or fully disengaged. Route to ra-stakeholder-change-detector for investigation |
+
+| Expected cadence | Declining after | Gap after | Lost after |
+|------------------|-----------------|-----------|------------|
+| Every 2 weeks | 14 days | 28 days | 90 days |
+| Monthly | 30 days | 60 days | 90 days |
+| Quarterly | 90 days | 180 days | 270 days |
+
+ra-stakeholder-mapper uses the same limits.
 
 ### Step 4: Compute Per-Account Engagement Health
 

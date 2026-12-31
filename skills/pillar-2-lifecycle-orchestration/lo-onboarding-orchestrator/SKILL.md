@@ -75,9 +75,19 @@ The skill monitors elapsed time at every task and flags delays:
 | Delay Condition | Action |
 |----------------|--------|
 | Task not completed within expected timeframe + 2 business days | Internal flag to CSM: "Task [X] is overdue by [N] days" |
-| Customer-dependent task stalled for 5+ business days | Automated nudge email to customer (configurable, can be disabled) |
+| Customer-dependent task stalled for 5+ business days | Record who the task is waiting on and why. Then follow the reminder rule below |
 | Phase not completed within expected timeframe + 5 business days | Escalation flag to CSM + manager: "Onboarding for [account] is behind schedule" |
 | No product activity detected 10+ days post-kickoff | Alert CSM: "No usage detected -- investigate whether technical blocker exists" |
+
+**Reminder rule:** never chase the customer until the cause of the delay is recorded.
+
+| Task is waiting on | Action |
+|--------------------|--------|
+| The customer | Draft a reminder for the CSM to approve and send |
+| Your own team or product | Do not remind the customer. Flag to CSM: "We are holding up [task]. Customer needs an update from us" |
+| Not known | Do not contact the customer. Ask the CSM to find out |
+
+A CSM may allow automatic reminders for an account, but only for tasks recorded as waiting on the customer.
 
 Delay detection is automated. Delay resolution is HUMAN -- the CSM decides whether to push, adjust the timeline, or escalate.
 
@@ -95,7 +105,7 @@ Delay detection is automated. Delay resolution is HUMAN -- the CSM decides wheth
   "tasks_remaining": 7,
   "tasks_overdue": 1,
   "overdue_details": [
-    { "task": "Configuration completion", "expected_by": "2026-03-08", "days_overdue": 2, "owner": "customer" }
+    { "task": "Configuration completion", "expected_by": "2026-03-08", "days_overdue": 2, "waiting_on": "customer", "cause": "Customer IT approval pending, confirmed on call 2026-03-09" }
   ],
   "next_agent_action": { "task": "Send Day 7 check-in email", "scheduled": "2026-03-08" },
   "next_human_action": { "task": "Resolve configuration blocker", "urgency": "this_week" },
@@ -113,6 +123,7 @@ Delay detection is automated. Delay resolution is HUMAN -- the CSM decides wheth
 | Decision Point | Context Provided | What the Human Decides |
 |---------------|-----------------|----------------------|
 | Kickoff call | Handoff brief, deck, customer expectations | How to frame the engagement, which goals to prioritise |
+| Reminder to customer | Draft reminder, task, who it is waiting on and why | Whether to send it, change it, or call instead |
 | Configuration blocker | Blocker details, days stalled, customer communications | Whether to troubleshoot directly, involve support, or adjust scope |
 | 30-day review | Progress report, usage data, milestone status | Whether onboarding is on track, whether to adjust the plan |
 | First-value declaration | Usage evidence, customer feedback, adoption metrics | Whether the customer has achieved sufficient value to transition to steady state |

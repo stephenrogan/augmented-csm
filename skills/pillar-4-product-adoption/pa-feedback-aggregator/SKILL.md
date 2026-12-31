@@ -65,17 +65,30 @@ Each category contains specific themes (e.g., within "Feature gap": "Custom repo
 
 ### Step 4: Rank Themes by Impact
 
-For each theme, compute:
+For each theme, score every factor from 0 to 10, to one decimal place:
 
-| Weight Factor | Computation | Why It Matters |
+| Weight Factor | Score (0-10) | Why It Matters |
 |--------------|-------------|---------------|
-| Breadth | Number of unique accounts with this feedback | Wide impact vs. single-customer issue |
-| Revenue weight | Sum of ARR across requesting accounts | Financial materiality |
-| Health correlation | % of accounts with this feedback that also have declining health scores | Retention impact |
-| Churn correlation | % of accounts that churned in the last 12 months that had this feedback before churning | Predictive churn signal |
-| Sentiment intensity | % of feedback items tagged as "blocking issue" or "frustrated complaint" vs. "request" | Urgency signal |
+| Breadth | Accounts with this feedback / all accounts that gave feedback in the period * 10 | Wide impact vs. single-customer issue |
+| Revenue weight | ARR of accounts with this feedback / ARR of all accounts that gave feedback * 10 | Financial materiality |
+| Health correlation | Accounts with this feedback and a declining health score / accounts with this feedback * 10 | Retention impact |
+| Churn correlation | Accounts that churned in the last 12 months after giving this feedback / all accounts that churned in the last 12 months * 10 | Predictive churn signal |
+| Sentiment intensity | Items tagged "blocking issue" or "frustrated complaint" / all items in the theme * 10 | Urgency signal |
 
-**Composite impact score** = (Breadth * 0.25) + (Revenue weight normalised * 0.25) + (Health correlation * 0.20) + (Churn correlation * 0.20) + (Sentiment intensity * 0.10)
+**Composite impact score** = (Breadth * 0.25) + (Revenue weight * 0.25) + (Health correlation * 0.20) + (Churn correlation * 0.20) + (Sentiment intensity * 0.10)
+
+**Worked example** (illustrative): 38 accounts gave feedback, worth EUR 2.4M ARR. 8 accounts churned in the last 12 months.
+
+| Factor | Figures | Score | Weighted |
+|--------|---------|-------|----------|
+| Breadth | 12 of 38 accounts | 3.2 | 0.80 |
+| Revenue weight | EUR 890k of EUR 2.4M | 3.7 | 0.93 |
+| Health correlation | 3 of 12 accounts | 2.5 | 0.50 |
+| Churn correlation | 2 of 8 churned accounts | 2.5 | 0.50 |
+| Sentiment intensity | 5 of 12 items | 4.2 | 0.42 |
+| **Composite** | | | **3.1** |
+
+Use the score to rank themes within one report. It has no meaning alone, and 3.1 is not a low mark. If a factor has no data, leave it out, divide by the weights that remain, and say which factor is missing. Never estimate it.
 
 ### Step 5: Generate Reports
 
@@ -87,17 +100,20 @@ For the product team, CS leadership, and cross-functional review.
   "report_period": "February 2026",
   "total_feedback_items": 142,
   "unique_accounts": 38,
+  "unique_accounts_arr": 2400000,
+  "churned_accounts_12_months": 8,
   "new_themes_this_month": 3,
   "top_themes": [
     {
       "theme": "Custom reporting dashboards",
       "category": "feature_gap",
-      "impact_score": 8.4,
+      "impact_score": 3.1,
+      "factor_scores": { "breadth": 3.2, "revenue": 3.7, "health": 2.5, "churn": 2.5, "sentiment": 4.2 },
       "accounts": 12,
       "total_arr": 890000,
       "sentiment_breakdown": { "request": 7, "frustrated": 4, "blocking": 1 },
       "health_correlation": "3 of 12 accounts also have declining health scores",
-      "churn_correlation": "2 accounts that churned in the last 12 months had this feedback",
+      "churn_correlation": "2 of the 8 accounts that churned in the last 12 months had this feedback",
       "representative_feedback": "Our analytics team exports data to build reports manually. It takes 4 hours a week. If we could build custom dashboards inside the platform, that time goes away.",
       "roadmap_status": "Planned -- Q3 2026",
       "summary": "12 accounts across mid-market and enterprise requesting customisable reporting. Correlated with adoption plateaus in the analytics feature set. Planned for Q3 -- product team should consider accelerating given the churn correlation."

@@ -5,7 +5,7 @@
 The Usage Pattern Monitor routes alerts when it detects a meaningful change in an account's product usage. You will see four types of alerts:
 
 1. **Sudden drop**: >25% decline in a single period. Something happened -- verify data integrity, then investigate
-2. **Gradual decline**: 3+ consecutive declining periods. Sustained disengagement, not a blip
+2. **Gradual decline**: 3+ periods in a row, each lower than the last, falling 10%+ in total. Sustained disengagement, not a blip
 3. **Adoption plateau**: Usage stable but below segment median for 60+ days. The account has settled into underutilisation
 4. **Breakout growth**: >30% above baseline sustained for 2+ periods. Expansion opportunity
 

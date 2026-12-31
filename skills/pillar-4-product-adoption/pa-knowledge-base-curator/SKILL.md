@@ -25,19 +25,30 @@ This is a **monitoring and recommendation** skill. It identifies where documenta
 
 ### Step 1: Identify Content Gaps from Support Patterns
 
-Analyse support ticket data for signals that documentation is missing or inadequate:
+**First, sort the tickets.** Only questions can be fixed with documentation.
+
+| Ticket type | Test | What to do |
+|-------------|------|-----------|
+| Fault | The product did not do what it should | Exclude. Send the count to support or engineering. An article does not fix a bug |
+| Request | The customer wants something the product does not do | Exclude. Send to pa-feedback-aggregator |
+| Question | The product works, and the customer did not know how to use it | Count in the analysis below |
+| Not clear | The ticket does not say enough | Leave out of the count and list for a person to sort |
+
+If one topic has both faults and questions, count only the questions and mention the fault next to the gap.
+
+Then analyse the questions for signals that documentation is missing or inadequate:
 
 | Signal | Detection Criteria | Confidence | Estimated Gap Impact |
 |--------|-------------------|-----------|---------------------|
-| Recurring question cluster | 5+ tickets from different accounts on the same topic in 30 days | High | High -- same question being asked repeatedly means the answer is not findable |
+| Recurring question cluster | 5+ question tickets from different accounts on the same topic in 30 days | High | High -- same question being asked repeatedly means the answer is not findable |
 | "How do I" language | Tickets phrased as procedural questions ("How do I set up...", "Where can I find...") | High | High -- these are documentation-solvable questions |
 | High-traffic article followed by ticket | Article viewed and then a ticket created within 30 minutes by the same user | High | High -- the article exists but does not answer the question |
 | Search-with-no-result | Help centre search queries that return zero matches (if analytics available) | Medium | Medium -- demand exists for content that does not |
-| New feature tickets | Spike in tickets about a feature within 30 days of its release, with no corresponding help article | High | High -- documentation was not created alongside the release |
-| Workaround descriptions | Tickets where the CSM or support agent describes a workaround for something that should be documented | Medium | Medium -- the knowledge exists internally but is not published |
+| New feature tickets | Spike in question tickets about a feature within 30 days of its release, with no corresponding help article | High | High -- documentation was not created alongside the release |
+| Workaround descriptions | Tickets where the CSM or support agent describes a workaround for something that should be documented (not a workaround for a fault) | Medium | Medium -- the knowledge exists internally but is not published |
 
 For each gap identified, compute:
-- **Estimated ticket deflection**: Based on the number of tickets this gap generated in the last 30 days, how many could have been prevented with documentation?
+- **Estimated ticket deflection**: Based on the number of question tickets this gap generated in the last 30 days, how many could have been prevented with documentation?
 - **Revenue weight**: Total ARR of accounts that submitted tickets on this topic
 - **Effort estimate**: How complex would the documentation be? (Simple FAQ, step-by-step guide, or comprehensive tutorial)
 
@@ -87,6 +98,10 @@ Track whether content is actually solving problems:
 ```json
 {
   "report_date": "2026-03-10",
+  "tickets_sorted": { "question": 64, "fault": 21, "request": 17, "not_clear": 5 },
+  "faults_passed_on": [
+    { "topic": "Calendar sync drops events", "tickets": 9, "accounts": 6, "sent_to": "Support leadership" }
+  ],
   "gaps_identified": [
     {
       "topic": "Custom API authentication for SSO environments",
@@ -100,7 +115,7 @@ Track whether content is actually solving problems:
     },
     {
       "topic": "Bulk import performance with large datasets",
-      "evidence": "6 tickets from 5 accounts. Current article covers basic import but not performance optimisation for large files",
+      "evidence": "6 tickets from 5 accounts, all asking how to split or schedule large files. Import itself works as designed. Current article covers basic import but not performance optimisation for large files",
       "current_article": "KB-2025-0089",
       "article_monthly_views": 180,
       "view_to_ticket_ratio": 0.033,
@@ -164,7 +179,8 @@ Track whether content is actually solving problems:
 ## Confidence and Limitations
 
 - **High confidence** for content staleness detection -- comparing article dates to product release dates is deterministic
-- **High confidence** for recurring question detection -- ticket clustering on the same topic is a strong gap signal
+- **High confidence** for recurring question detection, once faults and requests are removed -- questions clustering on the same topic are a strong gap signal
+- **Medium confidence** for sorting tickets into fault, request and question -- customers often describe a fault as a question ("How do I stop it losing my entries?"). A person should check any topic with 5+ tickets before content is written
 - **Medium confidence** for content gap identification -- support ticket pattern analysis is robust but may surface noise from one-off issues that are not representative of broader demand
 - **Medium confidence** for ticket deflection estimates -- based on historical ticket volume, not a guarantee that documentation will eliminate all related tickets. Some tickets will persist because the customer prefers human interaction or has a variant not covered by the article
 - **Low confidence** for content quality assessment -- the skill can detect that an article exists and measure its view-to-ticket ratio, but it cannot assess whether the article is well-written, clearly structured, or genuinely helpful. High traffic with a low view-to-ticket ratio is a good proxy, but not definitive

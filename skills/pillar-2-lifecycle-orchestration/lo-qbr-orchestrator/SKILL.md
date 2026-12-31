@@ -77,7 +77,7 @@ The agent generates a data-rich deck that the CSM then customises with narrative
 | Relationship Summary | Key contacts, engagement history, milestones since last QBR | AGENT generates from CRM data |
 | Usage and Adoption | Usage metrics, trends, benchmark comparisons, feature adoption | AGENT generates from product analytics and bi-usage-monitor |
 | Value Delivered | ROI metrics, outcomes achieved, workflow completions | AGENT generates from product analytics |
-| Health Overview | Health score trend, component breakdown (customer-appropriate framing) | AGENT generates from bi-health-score (sanitised -- no internal risk language) |
+| Progress Against Goals | The customer's own goals, current figures, success plan milestones | AGENT generates from lo-milestone-tracker and pa-value-reporter. Health scores stay in the CSM Internal Prep Brief |
 | Support Summary | Ticket volume, resolution metrics, open items | AGENT generates from support platform |
 | Roadmap Alignment | Upcoming product features relevant to customer's use case | AGENT generates from product roadmap data |
 | Strategic Recommendations | Adoption expansion, use case deepening, risk mitigation | HUMAN writes -- this is the CSM's strategic contribution |
@@ -140,7 +140,7 @@ Separate from the customer deck. For the CSM's eyes only.
 - `bi-account-brief` (prep brief generation)
 
 **Strongly recommended:**
-- `bi-health-score` (health data for deck)
+- `bi-health-score` (health data for the CSM Internal Prep Brief, not the deck)
 - `bi-usage-monitor` (usage trends for deck)
 - `bi-risk-detector` (risk signals for prep brief)
 - `bi-expansion-detector` (expansion signals for prep brief)

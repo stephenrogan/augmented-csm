@@ -1,5 +1,8 @@
 # Change Detection Methods
 
+## Direct (High Confidence)
+A contact says that they or a colleague are leaving, moving or changing role, in a call, email, meeting or ticket. Alert the same day, even if the date is in the future. This is often the earliest warning.
+
 ## CRM-Based (High Confidence)
 Contact deactivated, role changed, new contact added, contact reassigned. Triggers on CRM field change events.
 

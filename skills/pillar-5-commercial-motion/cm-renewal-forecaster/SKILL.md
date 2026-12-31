@@ -58,10 +58,12 @@ Aggregate individual account probabilities into portfolio-level projections:
 | Expected retained ARR | Sum of (account ARR * renewal probability) for all renewing accounts |
 | Expected churn ARR | Sum of (account ARR * (1 - renewal probability)) |
 | Expected expansion ARR | Sum of (expansion opportunity value * expansion probability) for accounts with both renewal and expansion |
-| Forecast NRR | (Expected retained ARR + Expected expansion ARR) / Total renewing ARR |
+| Forecast retention of renewing ARR | (Expected retained ARR + Expected expansion ARR) / Total renewing ARR |
 | Optimistic scenario (80% CI) | Assume all Watch accounts renew, At Risk accounts at 60%, Critical at 25% |
 | Pessimistic scenario (80% CI) | Assume Watch accounts at 60%, At Risk at 30%, Critical at 5% |
 | Most likely scenario | Use the computed probabilities as-is |
+
+**This is not company NRR.** It covers only the customers renewing in the period. Company NRR covers the whole customer base. The two can differ widely, so never put them side by side or compare them without saying this. To project company NRR, use the starting ARR of every customer as the base.
 
 ### Step 4: Identify Actionable Accounts
 
@@ -89,10 +91,10 @@ Flag accounts where intervention could meaningfully change the forecast:
       "retained_arr": 2880000,
       "churn_arr": 320000,
       "expansion_arr": 180000,
-      "nrr": 0.956
+      "renewing_arr_retention": 0.956
     },
-    "optimistic": { "nrr": 0.982 },
-    "pessimistic": { "nrr": 0.921 }
+    "optimistic": { "renewing_arr_retention": 0.982 },
+    "pessimistic": { "renewing_arr_retention": 0.921 }
   },
   "by_classification": {
     "on_track": { "count": 28, "arr": 2100000, "avg_probability": 0.94 },
@@ -115,7 +117,7 @@ Flag accounts where intervention could meaningfully change the forecast:
     }
   ],
   "period_over_period": {
-    "nrr_change_vs_last_week": -0.003,
+    "renewing_arr_retention_change_vs_last_week": -0.003,
     "accounts_worsened": 2,
     "accounts_improved": 1,
     "new_at_risk": 1
@@ -158,7 +160,7 @@ Flag accounts where intervention could meaningfully change the forecast:
 **Downstream consumers:**
 - CS leadership (weekly forecast review)
 - CRO/CFO (monthly/quarterly revenue planning)
-- Board reporting (quarterly NRR projection)
+- Board reporting (quarterly forecast retention of renewing ARR, labelled as such)
 - ic-cross-func-prep (pipeline review materials)
 
 ## References

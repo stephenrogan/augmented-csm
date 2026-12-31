@@ -19,14 +19,16 @@ This is a **detection and alerting** skill. It identifies that a change happened
 
 - **Continuous**: Monitors CRM contact updates and engagement pattern changes in real-time
 - **Scheduled**: Weekly external scan (LinkedIn, if integration available) for role changes among key contacts
+- **Triggered**: When a contact says that they or a colleague are leaving or moving
 - **Triggered**: When a contact record changes in CRM or when an engagement pattern shifts suddenly
 
 ## Core Execution Logic
 
-### Step 1: Monitor CRM-Based Signals (High Confidence)
+### Step 1: Monitor Direct and CRM-Based Signals (High Confidence)
 
 | Signal | Detection Method | Confidence | Alert Urgency |
 |--------|-----------------|-----------|---------------|
+| Contact tells you | A contact says in a call, email, meeting or ticket that they or a colleague are leaving, moving or changing role | High | Immediate if Champion or Economic Buyer; same day for others. Alert now, even if the date is weeks away. Record the date and who takes over, if known |
 | Contact deactivated | CRM contact status changed to inactive or deleted | High | Immediate if Champion or Economic Buyer; same day for others |
 | Contact role changed | CRM title or role field updated | High | Same day -- assess whether the new role changes their influence |
 | New contact added | New contact record created on the account | Medium | This week -- classify and assess |
@@ -145,6 +147,7 @@ Track time from detection to stabilisation. This measures how quickly the CS tea
 - **High confidence** for CRM-based detection (contact deactivated, role changed) -- structured data events with defined triggers
 - **Medium confidence** for engagement-based detection (sudden silence, meeting delegates, response delays) -- behavioural patterns have multiple possible explanations. The skill presents the signal; the CSM investigates the cause
 - **Low-Medium confidence** for LinkedIn detection -- depends on integration availability, data freshness (people update profiles on their own schedule), and matching accuracy (common names, incomplete profiles)
+- Can detect what a contact tells you only if call notes, transcripts and emails are connected or the CSM logs it. If they are not, say so in the output
 - Cannot detect internal reorganisations that do not result in CRM contact record changes or LinkedIn updates. Reorgs may be invisible until their effects manifest in engagement patterns
 - Cannot assess the incoming person's disposition toward the product. A new VP might be a champion or a sceptic -- the classification only becomes clear through engagement
 - Cannot detect departures that happen without any digital signal (contact leaves but email remains active during notice period, LinkedIn is not updated)
@@ -157,7 +160,8 @@ Track time from detection to stabilisation. This measures how quickly the CS tea
 - ra-stakeholder-mapper (stakeholder classifications and coverage context)
 
 **Strongly recommended:**
-- Email integration (bounce detection, auto-reply detection)
+- Email integration (bounce detection, auto-reply detection, contacts announcing a move)
+- Call notes or transcripts, and CSM notes (contacts announcing a move)
 - Calendar integration (meeting delegate pattern detection)
 - ra-engagement-tracker (engagement pattern baselines for silence detection)
 - bi-risk-detector (champion departure feeds as a risk signal -- the highest-severity signal in the system)

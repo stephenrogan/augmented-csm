@@ -52,7 +52,7 @@ This is a **data aggregation and formatting** skill. It pulls from across the sk
 | Data Element | Source | Metric |
 |-------------|--------|--------|
 | Team portfolio health | bi-health-score (aggregated) | Health distribution across the team, per-CSM breakdown |
-| Renewal forecast | cm-renewal-forecaster | NRR projection, confidence interval, period-over-period trend |
+| Renewal forecast | cm-renewal-forecaster | Forecast retention of renewing ARR (not company NRR), confidence interval, period-over-period trend |
 | Churn and expansion | CRM + bi-expansion-detector | ARR lost, ARR expanded, net change, trailing 30 days |
 | Process metrics | lo-check-in-scheduler + lo-sla-monitor | Touchpoint cadence compliance, QBR completion rate, SLA adherence |
 | Escalation summary | ic-escalation-router | Active escalations, resolution time, stall rate |
@@ -63,7 +63,7 @@ This is a **data aggregation and formatting** skill. It pulls from across the sk
 
 | Data Element | Source | Metric |
 |-------------|--------|--------|
-| NRR | cm-renewal-forecaster + CRM | Trailing 12 months, current quarter, by segment |
+| NRR | CRM | Whole customer base: trailing 12 months, current quarter, by segment. Do not use the renewal forecast figure here |
 | Churn analysis | CRM + churn post-mortems | Churn rate, root cause distribution, preventable vs. non-preventable |
 | Expansion | CRM + bi-expansion-detector | Expansion revenue, pipeline, conversion rate |
 | Health trajectory | bi-health-score | Portfolio-wide health trend, segment-level trends |
@@ -81,7 +81,12 @@ Every report includes trend context, not just current state:
 | Manager Monthly | This month vs. last month | NRR trend, churn trend, process compliance trend, team capacity |
 | Leadership Quarterly | This quarter vs. last quarter, and vs. same quarter last year | NRR trajectory, churn rate direction, expansion growth rate |
 
-Flag significant changes: any metric that moved >10% period-over-period gets highlighted with a direction indicator and the primary driver.
+Flag significant changes. Highlight a metric, with a direction indicator and the primary driver, if any of these is true:
+- It moved >10% since the last period
+- It moved >10% in total across the last three periods
+- It moved in the same direction three periods in a row
+
+The last two catch slow declines. Falls of 6%, 7% and 9% in three months never pass 10% on their own but add up to about 20%. Show the figure from before the first move next to the current one.
 
 ### Step 4: Format for Audience
 
@@ -177,7 +182,7 @@ Flag significant changes: any metric that moved >10% period-over-period gets hig
 
 **Strongly recommended:**
 - All Lifecycle Orchestration skills (operational metrics for process compliance reporting)
-- cm-renewal-forecaster (renewal and NRR projection for pipeline reports)
+- cm-renewal-forecaster (renewal projection for pipeline reports)
 - ic-escalation-router (escalation metrics for operational reporting)
 - ra-engagement-tracker (engagement metrics for CSM and team reports)
 - bi-segment-trends (segment analysis for leadership reporting)

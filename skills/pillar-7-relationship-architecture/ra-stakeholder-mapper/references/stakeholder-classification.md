@@ -11,9 +11,9 @@
 
 ## Coverage Status
 - Active: engaged within expected cadence
-- Cooling: 1.5-2x expected cadence since last touch
-- Gap: >2x expected cadence
-- Lost: no engagement in 90+ days
+- Cooling: more than 1x and up to 2x expected cadence since last touch
+- Gap: more than 2x expected cadence, but not yet Lost
+- Lost: more than 3x expected cadence, and more than 90 days
 
 ## Classification Responsibility
 CSM classifies contacts. The agent tracks engagement. Classification should be reviewed at every QBR.
