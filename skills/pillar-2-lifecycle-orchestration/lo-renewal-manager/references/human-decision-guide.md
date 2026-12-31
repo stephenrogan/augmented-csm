@@ -6,14 +6,14 @@ The Renewal Manager tracks timelines, triggers milestone workflows, and surfaces
 
 ## When You Will See This
 
-Renewal alerts surface at defined milestones:
+Renewal alerts surface at defined milestones. They count back from the decision date: the notice date if the contract has one and it has not passed, otherwise the renewal date.
 
 1. **T-180** -- initial renewal flag with health and contract data
 2. **T-120** -- renewal risk assessment with classification
 3. **T-90** -- active renewal phase begins with prep brief
 4. **T-60** -- renewal conversation expected, flag if no activity
 5. **T-30** -- escalation check if renewal not in progress
-6. **T-14** -- final check before renewal date
+6. **T-14** -- final check before the decision date
 
 ## Decision Framework
 
@@ -48,4 +48,4 @@ When the customer pushes on price, lead with value, not discounts. Use pa-value-
 
 ### Auto-Renewal Accounts
 
-Even with auto-renewal clauses, do not assume the renewal is safe. Customers can still churn at the next available window. Use auto-renewal accounts as an opportunity to run a lighter version of the renewal process -- value conversation without the commercial pressure.
+Even with auto-renewal clauses, do not assume the renewal is safe. The notice date is when the customer decides, so have the conversation before it. Customers can still churn at the next available window. Use auto-renewal accounts as an opportunity to run a lighter version of the renewal process -- value conversation without the commercial pressure.

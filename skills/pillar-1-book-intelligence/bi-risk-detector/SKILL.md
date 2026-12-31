@@ -72,8 +72,8 @@ Clustering is the strongest predictor of near-term churn. A single declining met
 
 ### Step 3: Apply Temporal Weighting
 
-Signals carry more urgency when renewal is near:
-- >180 days to renewal: no adjustment
+Signals carry more urgency when the customer's decision is near. Count days to the **decision date**: the notice date (the last day the customer can give notice) if the contract has one and it has not passed, otherwise the renewal date.
+- >180 days: no adjustment
 - 90-180 days: severity +0.5
 - 30-90 days: severity +1
 - <30 days: severity +1.5 (round up)
@@ -82,7 +82,7 @@ Signals carry more urgency when renewal is near:
 
 Produce a ranked list of all accounts with active risk signals, ordered by:
 1. Adjusted severity score (highest first)
-2. Days to renewal (soonest first, as tiebreaker)
+2. Days to decision date (soonest first, as tiebreaker)
 3. ARR (highest first, as secondary tiebreaker)
 
 ### Step 5: Generate Alert Briefs
@@ -96,6 +96,7 @@ For each account in the risk queue, produce an alert brief:
   "risk_score": 4.5,
   "arr": 85000,
   "days_to_renewal": 67,
+  "days_to_notice": 37,
   "health_score": 58,
   "active_signals": [
     {

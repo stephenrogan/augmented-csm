@@ -55,7 +55,7 @@ Each email category has a template with required and optional elements:
 | Post-call follow-up | Call completion | Summary of discussion, action items with owners, next touchpoint | 100-150 words |
 | Milestone congratulation | Milestone achieved | Acknowledge the achievement specifically, connect to their goals, suggest next step | 50-80 words |
 | QBR scheduling | T-30 before QBR | Propose dates, explain what the QBR will cover, ask for their priorities | 60-80 words |
-| Renewal opener | T-90 before renewal | Lead with value delivered, transition to renewal discussion, propose timing | 100-150 words |
+| Renewal opener | 90 days before the notice date (last day the customer can give notice), or before renewal if there is none | Lead with value delivered, transition to renewal discussion, propose timing | 100-150 words |
 | Value highlight | pa-value-reporter output trigger | Share a specific metric the customer will find interesting | 80-120 words |
 | Nudge (no reply) | 5+ business days with no response | Shorter and lighter than the original email. New angle or question, not a repeat | 30-50 words |
 | Re-engagement | 30+ days since last touchpoint, customer unresponsive | Offer value (not just "checking in"), provide a specific reason to re-engage | 60-100 words |

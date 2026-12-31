@@ -23,7 +23,11 @@ This is a **tracking, triggering, and surfacing** skill. It manages the timeline
 
 ## Renewal Timeline and Milestones
 
-| Milestone | Days to Renewal | Actions Triggered |
+**Decision date** = the notice date if the contract has one and it has not passed, otherwise the renewal date.
+
+Count T-180 to T-14 back from the decision date, not from the renewal date. With a 60-day notice period, the customer's real choice comes 60 days before the contract ends. T-0 is always the renewal date. If the notice date is not in the CRM, flag it at T-180 and ask the CSM to confirm it from the contract.
+
+| Milestone | Days to Decision Date | Actions Triggered |
 |-----------|----------------|-------------------|
 | T-180 | 180 days | Initial renewal flag. Pull health data, usage trends, contract history. Create renewal opportunity in CRM if not already present |
 | T-120 | 120 days | Renewal readiness assessment. Score renewal risk. Surface to CSM with recommended preparation actions |
@@ -31,6 +35,7 @@ This is a **tracking, triggering, and surfacing** skill. It manages the timeline
 | T-60 | 60 days | Renewal conversation expected. Flag if no renewal activity logged in CRM. Generate commercial context brief |
 | T-30 | 30 days | Escalation check. If renewal is not in progress (no CRM stage advancement), alert CSM + manager |
 | T-14 | 14 days | Final check. If renewal is not confirmed, escalate to CS leadership |
+| Notice date | 0 days | If the contract has a notice date, record whether the customer gave notice. If they did, classify as Critical and alert CSM + manager the same day. If they did not, continue to T-0 |
 | T-0 | Renewal date | Outcome tracking. Was the account renewed, churned, or extended? Log outcome and trigger post-renewal workflow |
 
 ## Core Execution Logic
@@ -38,8 +43,8 @@ This is a **tracking, triggering, and surfacing** skill. It manages the timeline
 ### Step 1: Maintain Renewal Calendar
 
 Continuously maintain a calendar of all accounts with their renewal dates:
-1. Pull contract end dates from CRM
-2. Calculate milestone dates for each account
+1. Pull contract end dates, notice periods and auto-renewal terms from CRM
+2. Work out each notice date and decision date, then calculate milestone dates
 3. Check daily: which milestones are triggered today?
 4. For each triggered milestone, execute the associated actions
 
@@ -60,7 +65,7 @@ Generate a renewal risk assessment by pulling:
 | On Track | Health > 75, no active risk signals, engagement stable or growing | Standard renewal process |
 | Watch | Health 65-75, or 1 active risk signal, or engagement flat | Increase touchpoint frequency, prepare value narrative |
 | At Risk | Health < 65, or 2+ risk signals, or champion departure, or competitive signal | Immediate CSM + manager review. Save plan may be needed before renewal |
-| Critical | Health < 50, or competitive signal + renewal < 90 days, or customer has stated intent to leave | Executive engagement. Full save play. Do not wait for renewal timeline |
+| Critical | Health < 50, or competitive signal + decision date < 90 days away, or customer has stated intent to leave | Executive engagement. Full save play. Do not wait for renewal timeline |
 
 ### Step 3: Generate Renewal Prep Brief at T-90
 
@@ -70,7 +75,7 @@ Invoke `bi-account-brief` with renewal context to produce:
 - Risk signals with evidence
 - Expansion signals (if renewal is also an expansion opportunity)
 - Stakeholder map with coverage assessment (is the economic buyer engaged?)
-- Contract history (current terms, pricing, previous negotiations)
+- Contract history (current terms, notice date, auto-renewal, pricing, previous negotiations)
 - Recommended approach (standard renewal, renewal with expansion, renewal with risk mitigation)
 
 ### Step 4: Track Renewal Progress
@@ -100,6 +105,7 @@ For the portfolio, produce a rolling renewal forecast:
       "account": "Acme Corp",
       "arr": 85000,
       "renewal_date": "2026-04-01",
+      "notice_date": null,
       "risk_classification": "watch",
       "risk_factors": ["Engagement declining", "Economic buyer not engaged"],
       "csm": "Jane Doe",
@@ -117,14 +123,17 @@ For the portfolio, produce a rolling renewal forecast:
   "account_id": "string",
   "renewal_date": "2026-06-15",
   "days_to_renewal": 97,
-  "current_milestone": "T-120",
+  "notice_date": "2026-05-16",
+  "days_to_notice": 67,
+  "auto_renews": true,
+  "current_milestone": "T-90",
   "risk_classification": "watch",
   "risk_factors": ["Health trending down (74, declining)", "No exec engagement in 60 days"],
   "expansion_opportunity": true,
   "crm_opportunity_status": "created",
   "crm_stage": "Qualification",
   "last_renewal_activity": "2026-02-20",
-  "next_action": { "type": "T-90 renewal prep brief", "due": "2026-03-16" },
+  "next_action": { "type": "T-60 commercial context brief", "due": "2026-03-17" },
   "csm": "Jane Doe"
 }
 ```
@@ -150,7 +159,7 @@ For the portfolio, produce a rolling renewal forecast:
 ## Dependencies
 
 **Required:**
-- CRM API (contract dates, opportunity management, activity tracking)
+- CRM API (contract dates, notice periods, opportunity management, activity tracking)
 - `bi-health-score` (health data for risk scoring)
 
 **Strongly recommended:**

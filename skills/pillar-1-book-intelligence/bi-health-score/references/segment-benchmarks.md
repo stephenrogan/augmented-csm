@@ -1,6 +1,6 @@
 # Segment Benchmarks Reference
 
-This file defines the benchmark datasets used by the Health Score Engine to normalise account metrics against segment peers.
+This file defines the benchmark datasets used by the Health Score Engine to normalise account metrics against segment peers. It contains definitions only. You must supply the percentile values from your own customer data.
 
 ## Segmentation Dimensions
 
@@ -51,6 +51,8 @@ For each segment cohort, maintain the following percentile values. These are use
 - 50th percentile / median (maps to score 50)
 - 75th percentile (maps to score 75)
 - 95th percentile (maps to score 100)
+
+**Metrics where lower is better:** Stakeholder Touch Frequency, Ticket Volume, P1/P2 Ratio and Average Resolution Time. Their scores are inverted, so the 5th percentile maps to 100 and the 95th percentile maps to 0. If you use a different metric or name, set `"lower_is_better": true` on its benchmark.
 
 ### Engagement Benchmarks
 

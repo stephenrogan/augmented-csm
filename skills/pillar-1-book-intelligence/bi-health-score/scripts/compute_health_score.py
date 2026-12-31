@@ -37,13 +37,26 @@ STALENESS_THRESHOLDS = {
     "commercial": 30,
 }
 
-# Health bands
-HEALTH_BANDS = {
-    "critical": (0, 40),
-    "at_risk": (41, 65),
-    "healthy": (66, 80),
-    "strong": (81, 100),
+# Health bands, as (band, highest score in the band). Each band starts where the
+# previous one ends, so a decimal score such as 40.5 always lands in a band.
+HEALTH_BANDS = [
+    ("critical", 40),
+    ("at_risk", 65),
+    ("healthy", 80),
+    ("strong", 100),
+]
+
+# Metrics where a higher raw value is worse for the account. Their scores are
+# inverted. For any other metric name, set "lower_is_better": true or false on
+# the metric's benchmark; that setting always takes priority over this list.
+LOWER_IS_BETTER = {
+    "stakeholder_touch_frequency",  # average days between touches
+    "ticket_volume",
+    "p1_p2_ratio",
+    "average_resolution_time",
 }
+
+REQUIRED_PERCENTILES = ("p5", "p25", "p50", "p75", "p95")
 
 
 def normalise_to_scale(value: float, p5: float, p25: float, p50: float, p75: float, p95: float) -> float:
@@ -65,6 +78,14 @@ def normalise_to_scale(value: float, p5: float, p25: float, p50: float, p75: flo
         return 100.0
 
 
+def is_lower_better(name: str, bench: dict) -> bool:
+    """Returns True if a higher raw value of this metric is worse for the account."""
+    if "lower_is_better" in bench:
+        return bool(bench["lower_is_better"])
+    key = "_".join(name.lower().replace("/", " ").replace("_", " ").replace("-", " ").split())
+    return key in LOWER_IS_BETTER
+
+
 def check_staleness(last_updated: str, threshold_days: int) -> bool:
     """Returns True if the data source is stale (older than threshold)."""
     if not last_updated:
@@ -77,51 +98,60 @@ def check_staleness(last_updated: str, threshold_days: int) -> bool:
         return True
 
 
-def compute_component_score(metrics: list[dict], benchmarks: dict) -> tuple[float, list[str]]:
+def compute_component_score(metrics: list[dict], benchmarks: dict) -> tuple[Optional[float], list[str], list[str]]:
     """
     Compute a blended component score from multiple metrics.
-    Returns (score, list_of_risk_flags).
+    Returns (score, list_of_risk_flags, list_of_data_gaps).
+
+    The score is None when nothing can be scored. Missing data is a gap to
+    report, not a score of 0.
     """
     if not metrics:
-        return 0.0, ["No data available"]
+        return None, [], ["No data available"]
 
     scores = []
     flags = []
+    gaps = []
 
     for metric in metrics:
         name = metric.get("name", "unknown")
         value = metric.get("value")
         bench = benchmarks.get(name, {})
 
-        if value is None or not bench:
+        if value is None:
+            gaps.append(f"{name}: no value")
             continue
 
-        score = normalise_to_scale(
-            value,
-            bench.get("p5", 0),
-            bench.get("p25", 0),
-            bench.get("p50", 0),
-            bench.get("p75", 0),
-            bench.get("p95", 0),
-        )
+        missing = [p for p in REQUIRED_PERCENTILES if bench.get(p) is None]
+        if missing:
+            gaps.append(f"{name}: no benchmark for {', '.join(missing)}")
+            continue
+
+        score = normalise_to_scale(value, *(bench[p] for p in REQUIRED_PERCENTILES))
+        lower_better = is_lower_better(name, bench)
+        if lower_better:
+            score = 100.0 - score
         scores.append(score)
 
-        # Flag if below 25th percentile
+        # Flag if in the worst quarter of the segment
         if score < 25.0:
-            flags.append(f"{name}: value {value} below segment 25th percentile ({bench.get('p25', 'N/A')})")
+            if lower_better:
+                flags.append(f"{name}: value {value} above segment 75th percentile ({bench['p75']}), lower is better")
+            else:
+                flags.append(f"{name}: value {value} below segment 25th percentile ({bench['p25']})")
 
     if not scores:
-        return 0.0, ["No scoreable metrics"]
+        return None, flags, gaps
 
-    return sum(scores) / len(scores), flags
+    return sum(scores) / len(scores), flags, gaps
 
 
-def compute_trend(current: float, history: list[float], window: int = 30) -> str:
+def compute_trend(current: Optional[float], history: list[float], window: int = 30) -> str:
     """
     Classify trend direction based on current value vs. rolling average.
     Returns: 'improving', 'stable', or 'declining'.
     """
-    if not history or len(history) < 7:
+    if current is None or not history or len(history) < 7:
         return "insufficient_data"
 
     recent = history[-min(window, len(history)):]
@@ -136,20 +166,22 @@ def compute_trend(current: float, history: list[float], window: int = 30) -> str
         return "stable"
 
 
-def detect_rapid_decline(current: float, history_7d: list[float]) -> bool:
+def detect_rapid_decline(current: Optional[float], history_7d: list[float]) -> bool:
     """Returns True if composite has dropped >10 points in 7 days."""
-    if not history_7d:
+    if current is None or not history_7d:
         return False
     seven_days_ago = history_7d[0] if history_7d else current
     return (seven_days_ago - current) > 10
 
 
-def classify_health_band(score: float) -> str:
-    """Map composite score to health band."""
-    for band, (low, high) in HEALTH_BANDS.items():
-        if low <= score <= high:
+def classify_health_band(score: Optional[float]) -> str:
+    """Map composite score to health band. Returns 'not_scored' if there is no score."""
+    if score is None:
+        return "not_scored"
+    for band, highest in HEALTH_BANDS:
+        if score <= highest:
             return band
-    return "unknown"
+    return HEALTH_BANDS[-1][0]
 
 
 def compute_health_score(account_data: dict, benchmarks: dict, weights: Optional[dict] = None) -> dict:
@@ -158,7 +190,8 @@ def compute_health_score(account_data: dict, benchmarks: dict, weights: Optional
 
     Args:
         account_data: Dict with account_id, segment, components (each with metrics and last_updated), history
-        benchmarks: Dict of segment benchmarks keyed by segment identifier
+        benchmarks: Dict of segment benchmarks keyed by segment identifier, then component, then
+            metric name. Each metric needs p5, p25, p50, p75 and p95, and may set lower_is_better
         weights: Optional custom weights. Uses DEFAULT_WEIGHTS if not provided.
 
     Returns:
@@ -172,6 +205,7 @@ def compute_health_score(account_data: dict, benchmarks: dict, weights: Optional
     components = {}
     all_risk_drivers = []
     stale_sources = []
+    data_gaps = []
     active_weights = {}
 
     # Process each component
@@ -187,14 +221,14 @@ def compute_health_score(account_data: dict, benchmarks: dict, weights: Optional
 
         # Compute component score
         metrics = comp_data.get("metrics", [])
-        score, flags = compute_component_score(metrics, comp_benchmarks)
+        score, flags, gaps = compute_component_score(metrics, comp_benchmarks)
 
         # Compute trend
         comp_history = account_data.get("history", {}).get(component_name, [])
         trend = compute_trend(score, comp_history)
 
         components[component_name] = {
-            "score": round(score, 1),
+            "score": None if score is None else round(score, 1),
             "trend": trend,
             "stale": is_stale,
         }
@@ -203,22 +237,21 @@ def compute_health_score(account_data: dict, benchmarks: dict, weights: Optional
             for flag in flags:
                 all_risk_drivers.append(f"{component_name.title()}: {flag}")
 
-        if not is_stale and metrics:
+        for gap in gaps:
+            data_gaps.append(f"{component_name.title()}: {gap}")
+
+        if not is_stale and score is not None:
             active_weights[component_name] = w[component_name]
 
     # Redistribute weights for stale/missing components
-    if active_weights:
-        total_active = sum(active_weights.values())
-        normalised_weights = {k: v / total_active for k, v in active_weights.items()}
-    else:
-        normalised_weights = w
+    total_active = sum(active_weights.values())
+    normalised_weights = {k: v / total_active for k, v in active_weights.items()} if total_active else {}
 
-    # Compute composite
-    composite = sum(
-        components[comp]["score"] * normalised_weights.get(comp, 0)
-        for comp in components
-    )
-    composite = round(min(max(composite, 0), 100), 1)
+    # Compute composite. With nothing current to score, report no score rather than a low one
+    composite = None
+    if normalised_weights:
+        composite = sum(components[comp]["score"] * weight for comp, weight in normalised_weights.items())
+        composite = round(min(max(composite, 0), 100), 1)
 
     # Composite trend
     composite_history = account_data.get("history", {}).get("composite", [])
@@ -230,12 +263,14 @@ def compute_health_score(account_data: dict, benchmarks: dict, weights: Optional
 
     # Determine handoff triggers
     handoff_triggers = []
-    if composite < 65:
+    if composite is None:
+        handoff_triggers.append({"type": "score_unavailable", "urgency": "within_48_hours"})
+    elif composite < 65:
         handoff_triggers.append({"type": "score_below_threshold", "urgency": "same_day"})
     if rapid_decline:
         handoff_triggers.append({"type": "rapid_decline", "urgency": "immediate"})
     for component_name, comp in components.items():
-        if comp["score"] < 25 and not comp["stale"]:
+        if comp["score"] is not None and comp["score"] < 25 and not comp["stale"]:
             handoff_triggers.append({
                 "type": "component_below_p25",
                 "component": component_name,
@@ -252,6 +287,7 @@ def compute_health_score(account_data: dict, benchmarks: dict, weights: Optional
         "risk_drivers": all_risk_drivers,
         "data_freshness": {
             "stale_sources": stale_sources,
+            "data_gaps": data_gaps,
             "last_computed": datetime.utcnow().isoformat() + "Z",
         },
         "handoff_triggers": handoff_triggers,

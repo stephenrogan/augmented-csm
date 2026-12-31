@@ -50,7 +50,7 @@ For each segment, compute:
 | Risk signal density | Risk Signal Detector | Total active risk signals / number of accounts in segment |
 | Expansion signal density | Expansion Signal Detector | Total active expansion signals / number of accounts in segment |
 | Churn rate (trailing 12mo) | CRM churn data | Accounts churned / total accounts at period start |
-| NRR (trailing 12mo) | CRM revenue data | (Starting ARR - churn + expansion) / Starting ARR |
+| NRR (trailing 12mo) | CRM revenue data | (Starting ARR - churn - contraction + expansion) / Starting ARR |
 
 ### Step 3: Compute Period-over-Period Changes
 

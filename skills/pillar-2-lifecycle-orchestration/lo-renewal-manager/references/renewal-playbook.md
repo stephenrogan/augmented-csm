@@ -2,6 +2,8 @@
 
 Detailed renewal workflow by risk classification.
 
+Count T-120 to T-30 back from the decision date: the notice date if the contract has one and it has not passed, otherwise the renewal date. T-0 is the renewal date.
+
 ## On Track Renewals
 
 **Profile**: Health > 75, no active risk signals, engagement stable or growing.
@@ -49,7 +51,7 @@ Detailed renewal workflow by risk classification.
 
 ## Critical Renewals
 
-**Profile**: Health < 50, or competitive signal + renewal < 90 days, or customer has stated intent to leave.
+**Profile**: Health < 50, or competitive signal + decision date < 90 days away, or customer has stated intent to leave.
 
 **Approach**: Full save play. Executive engagement. This is a potential churn event that requires organisational response, not just CSM effort.
 

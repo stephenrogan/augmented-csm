@@ -44,7 +44,7 @@ The base cadence is adjusted based on account conditions:
 | Health score > 85 and stable | Decrease frequency by 1 tier (e.g., bi-weekly becomes monthly) | Strong accounts need less hand-holding |
 | Active risk signal (severity 4+) | Override to weekly until signal resolves | Urgent situations need rapid touchpoint |
 | Expansion signal active | Add a dedicated expansion touchpoint within 14 days | Opportunity needs timely commercial conversation |
-| Renewal within 90 days | Increase frequency by 1 tier | Pre-renewal period requires closer engagement |
+| Notice date or renewal within 90 days, whichever comes first | Increase frequency by 1 tier. Event-triggered accounts have no tier to increase: move them to quarterly, or schedule one call before the notice date if quarterly would miss it | The customer decides by the notice date (the last day they can give notice), not on renewal day |
 | Customer unresponsive (2+ missed/declined) | Pause scheduling, alert CSM | Do not keep scheduling into the void -- human decides approach |
 
 ### Cadence Tiers
@@ -63,7 +63,7 @@ The base cadence is adjusted based on account conditions:
 
 For each active account:
 1. Determine base cadence from segment
-2. Check dynamic adjustment conditions (health, risk, expansion, renewal proximity)
+2. Check dynamic adjustment conditions (health, risk, expansion, notice date and renewal proximity)
 3. Apply the highest-priority adjustment (risk override > renewal increase > health adjustment > base)
 4. Output: target cadence tier for this account
 

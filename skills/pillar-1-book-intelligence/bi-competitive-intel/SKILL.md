@@ -80,7 +80,7 @@ Detect evaluation behaviour that does not involve explicit mentions:
 A competitive signal combined with other risk signals amplifies urgency:
 - Competitive signal + health decline = Elevated priority
 - Competitive signal + champion departure = Critical priority
-- Competitive signal + renewal within 90 days = Immediate escalation
+- Competitive signal + notice date (last day the customer can give notice) or renewal within 90 days = Immediate escalation
 - Competitive signal alone, healthy account = Monitor and prepare
 
 ### Step 5: Generate Alert
@@ -105,7 +105,8 @@ A competitive signal combined with other risk signals amplifies urgency:
   "account_context": {
     "arr": 62000,
     "health_score": 68,
-    "days_to_renewal": 112
+    "days_to_renewal": 112,
+    "days_to_notice": 82
   },
   "recommended_response_framework": "Direct competitive evaluation detected. Do not lead with competitive positioning. First, investigate whether there is an unmet need driving the evaluation. Address the root cause before defending against the competitor.",
   "urgency": "immediate"
@@ -144,7 +145,7 @@ Track the lifecycle to measure response effectiveness and time-to-response.
 | High (direct mention, evaluative) | Alert CSM + notify CS manager | Immediate |
 | Medium (behavioural or indirect) | Alert CSM | Same day |
 | Low (engagement decline only) | Include in risk digest | Next business day |
-| Any strength + renewal <90 days | Alert CSM + notify CS manager + CRO flag | Immediate |
+| Any strength + notice date or renewal <90 days | Alert CSM + notify CS manager + CRO flag | Immediate |
 
 See `references/human-decision-guide.md` for the response framework.
 

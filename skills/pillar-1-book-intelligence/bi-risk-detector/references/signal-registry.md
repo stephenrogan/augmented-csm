@@ -112,7 +112,7 @@ Each signal has:
 - **Detection**: CRM renewal opportunity stalls (no stage change in 30+ days) or moves backward
 - **Default severity**: 3
 - **Evidence**: Opportunity ID, current stage, days in stage, prior stage changes
-- **Tuning**: Combine with days-to-renewal for urgency. A stalled renewal 180 days out is a watch item. A stalled renewal 45 days out is urgent
+- **Tuning**: Combine with days to the decision date (notice date if there is one and it has not passed, otherwise renewal date) for urgency. 180 days out is a watch item. 45 days out is urgent
 
 ### Payment Overdue
 
