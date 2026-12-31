@@ -90,7 +90,7 @@ Determine from the calendar event or request:
 |----------|-------------|---------------------|
 | CSM manager | Specific accounts, CSM judgment, relationship context | Portfolio-level financials, board metrics |
 | CRO/CFO | Revenue at risk, NRR trajectory, financial impact | Individual account details unless asked |
-| Product team | Usage data, feature requests, adoption patterns | Revenue data, commercial context (unless relevant to prioritisation) |
+| Product team | Usage data, feature requests, adoption patterns | One customer's ARR or commercial context, unless the CSM approves it. Combined ARR across several accounts is fine for ranking requests |
 | Cross-functional leadership | Escalation status, blockers, resource needs | Detailed account history, CSM-level metrics |
 | Executive team | Portfolio trends, NRR, strategic outlook | Operational details, individual escalations |
 
