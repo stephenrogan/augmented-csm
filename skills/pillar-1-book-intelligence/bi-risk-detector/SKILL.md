@@ -49,6 +49,11 @@ The risk signal registry defines every signal the detector monitors. Each signal
 | Competitor mention | Support tickets, call transcripts | 4 | Source, context, competitor named |
 | Contract objection or delay | CRM opportunity stage | 3 | Opportunity ID, stage, days stalled |
 | Payment overdue (>30 days) | Billing system | 3 | Invoice ID, amount, days overdue |
+| Customer complaint | Calls, emails, tickets, CSM notes | 3 | Who, what they said, date, whether answered |
+| Customer downsizing or site closure | Calls, emails, CSM notes, public news | 4 | What is closing or shrinking, date, seats or users affected |
+| Onboarding date missed (5+ business days) | Onboarding tracker | 3 | Milestone, due date, who it is waiting on |
+| P2 ticket open 14+ days | Support platform | 3 | Ticket ID, issue, days open, last update to customer |
+| Quote or proposal unanswered 14+ days | CRM opportunity, email | 3 | Document, date sent, contact, follow-ups made |
 
 See `references/signal-registry.md` for the full registry with detection logic and tuning guidance.
 
@@ -84,6 +89,8 @@ Produce a ranked list of all accounts with active risk signals, ordered by:
 1. Adjusted severity score (highest first)
 2. Days to decision date (soonest first, as tiebreaker)
 3. ARR (highest first, as secondary tiebreaker)
+
+**Unscored concerns.** After the ranked queue, list every account whose notes, tickets or emails show a problem that no registry signal covers. Give the account, the concern in one line, and its source. Do not invent a severity. An account missing from the queue has no *scored* signal, which is not the same as being safe.
 
 ### Step 5: Generate Alert Briefs
 
@@ -134,6 +141,7 @@ Produce a daily summary for the CSM:
 - New alerts since last digest
 - Escalated alerts (existing signals that worsened)
 - Resolved alerts (signal conditions no longer met)
+- Unscored concerns, or "none found". Say which sources were not checked
 - Portfolio risk trend (total risk signals this week vs. prior week)
 
 ## Handoff to Human
@@ -148,6 +156,8 @@ Produce a daily summary for the CSM:
 | Health score rapid decline | Direct alert to CSM | Same day |
 | Clustered signals (3+) | Direct alert to CSM + flag for manager review | Same day |
 | Single metric-based signal | Daily digest | Next business day |
+| Customer complaint, downsizing, missed onboarding date, long-open P2, unanswered quote | Direct alert to CSM | Same day |
+| Unscored concern | Daily digest | Next business day |
 | Adoption plateau | Weekly digest | Weekly |
 
 The human decides: investigate, escalate, trigger a save play, monitor, or dismiss. See `references/human-decision-guide.md`.

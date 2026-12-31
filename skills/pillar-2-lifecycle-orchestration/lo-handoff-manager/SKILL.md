@@ -93,6 +93,17 @@ Monitor CRM for handoff triggers:
 - Lifecycle stage or opportunity stage change (CS-to-renewal)
 - Escalation flag set by CSM (internal escalation)
 
+**Timing check, before any brief is assembled.** Ask a person whether to go ahead, delay, or share ownership if the account:
+- Is at risk, or in an active save play or escalation
+- Has a notice date (last day the customer can give notice) or renewal within 90 days
+- Depends on a single contact
+
+Give them the reason, the key dates and the options. Do not start the transition until they answer. Two cases differ:
+- **CS-to-Renewal:** the renewal is always close, so ask whether the CSM should stay as co-owner until it closes
+- **CSM leaving at short notice:** delay is not possible, so ask who covers the account until the new CSM is ready
+
+Sales-to-CS handoffs for new customers skip this check. See `references/human-decision-guide.md` for how to decide.
+
 ### Step 2: Assemble Brief
 
 Based on the handoff type:
@@ -114,6 +125,7 @@ For each handoff, track a transition checklist:
 
 | Step | Owner | Target |
 |------|-------|--------|
+| Timing check answered, if one applies | HUMAN | Before Day 0 |
 | Brief generated | AGENT | Day 0 |
 | Brief reviewed and enhanced by outgoing owner | HUMAN | Day 0-2 |
 | Brief delivered to incoming owner | AGENT | Day 2 |
@@ -140,6 +152,7 @@ After the handoff deadline:
   "from": "Jane Doe",
   "to": "Mike Ross",
   "initiated": "2026-03-01",
+  "timing_check": { "needed": true, "reason": "Renewal in 80 days", "decision": "go_ahead_with_shared_ownership", "decided_by": "CS Manager" },
   "brief_generated": true,
   "brief_reviewed": true,
   "introduction_meeting": "2026-03-08",
@@ -162,6 +175,7 @@ After the handoff deadline:
 
 | Decision Point | Context Provided | What the Human Decides |
 |---------------|-----------------|----------------------|
+| Timing | Account risk, notice and renewal dates, escalations | Whether to go ahead, delay, or share ownership |
 | Brief enhancement | Draft brief with data-populated sections | Relationship nuances, landmines, recommendations that only the outgoing owner knows |
 | Customer notification approach | Draft notification email, stakeholder map | How to frame the transition, timing, who sends the message |
 | Introduction meeting | Brief, recommended agenda | How to run the meeting, what to emphasise, how to build rapport |
@@ -188,3 +202,4 @@ After the handoff deadline:
 ## References
 
 - `references/handoff-templates.md` -- Brief templates and notification email formats for each handoff type
+- `references/human-decision-guide.md` -- How to judge transition risk and choose an approach

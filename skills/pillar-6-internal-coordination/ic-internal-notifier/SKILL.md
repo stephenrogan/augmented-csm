@@ -13,7 +13,7 @@ metadata:
 
 Automates internal notifications when account events occur. Keeps cross-functional teams informed without CSM manual effort. Part of the Internal Coordination pillar.
 
-This is an **event-driven notification** skill. It sends structured updates to defined recipients when specific triggers fire. It does not make decisions about what to communicate -- it executes a notification ruleset.
+This is an **event-driven notification** skill. It sends structured updates to defined recipients when specific triggers fire. It does not make decisions about what to communicate -- it executes a notification ruleset. Anything going to CS leadership or above waits for a human review first.
 
 ## When to Run
 
@@ -29,9 +29,10 @@ Listen for events from all pillar skills:
 
 | Event Source | Events Monitored |
 |-------------|-----------------|
-| bi-health-score | Score drops below threshold, rapid decline, band change |
+| bi-health-score | Score drops below threshold, rapid decline, band change, score not updated |
+| bi-usage-monitor | Gradual decline, sudden drop |
 | bi-risk-detector | New risk signal, signal escalation, signal cluster |
-| bi-expansion-detector | New expansion signal surfaced |
+| bi-expansion-detector | New expansion signal surfaced, customer asked to buy |
 | bi-competitive-intel | Competitive signal detected |
 | ra-stakeholder-change-detector | Champion departure, executive change, new hire |
 | lo-renewal-manager | Renewal risk classification change, notice date approaching, notice given |
@@ -50,18 +51,30 @@ Each event maps to a notification rule that defines recipient, channel, urgency,
 |-------|-----------|---------|---------|-----------------|
 | Health below 65 | CSM manager | Slack | Same day | "[Account] health dropped to [score] (was [prior]). Driver: [top risk driver]. CSM: [name]" |
 | Health rapid decline (>10pts/7d) | CSM + manager | Slack | Immediate | "[Account] health declined [X] points in 7 days. Current: [score]. Investigate today" |
-| Renewal reclassified to At Risk/Critical | CS leadership + CRO | Slack + email | Same day | "[Account] renewal now [classification]. ARR: [amount]. Days to renewal: [days]. Top risk: [factor]" |
+| Usage falling (gradual decline or sudden drop) | CSM + manager | Slack | Same day | "[Account] [metric] fell from [value] to [value] since [date]. Health score: [score], last updated [date]. CSM to investigate" |
+| Health score not updated for 14+ days | CSM + CS Ops | Slack | Same day | "[Account] health score is out of date (last updated [date]). Do not rely on it. CS Ops to check the data source" |
+| Renewal reclassified to At Risk/Critical | CSM + manager, then CS leadership + CRO (after review) | Slack + email | Same day | "[Account] renewal now [classification]. ARR: [amount]. Days to renewal: [days]. Top risk: [factor]" |
 | Notice date within 30 days, renewal not confirmed | CSM + manager | Slack | Same day | "[Account] can give notice until [date] ([days] days). ARR: [amount]. Renewal status: [status]. Owner: [name]" |
-| Customer gives notice | CSM + manager + CS leadership | Slack + email | Immediate | "[Account] gave notice on [date]. ARR: [amount]. Contract ends [date]. Owner: [name]" |
+| Customer gives notice | CSM + manager, then CS leadership (after review) | Slack + email | Immediate | "[Account] gave notice on [date]. ARR: [amount]. Contract ends [date]. Owner: [name]" |
 | Champion departure | CSM + manager | Slack | Immediate | "Champion departure: [contact name] ([role]) at [account]. ARR: [amount]. Action needed: identify replacement" |
 | Competitive signal | CSM + manager | Slack | Immediate | "Competitive signal at [account]: [signal type]. Evidence: [summary]. CSM to assess and respond" |
 | P1 ticket opened | CSM | Slack | Immediate | "P1 ticket [ID] opened for [account]: [issue summary]" |
+| Customer asked to buy | CSM | Slack | Same day | "[Account] asked about [seats, users or features] on [date]. Reply within 2 working days. Open problems: [list or none]" |
 | Expansion signal | CSM + sales partner | Email | This week | "Expansion opportunity at [account]: [signal type]. Estimated value: [amount]. Review in weekly pipeline" |
 | Commitment at risk | Commitment owner + CSM | Slack | Same day | "Commitment to [account] due in [days]: [description]. Owner: [name]" |
-| Account churned | CS leadership + CRO | Email | Same day | "[Account] churned. ARR lost: [amount]. Primary cause: [reason]. Post-mortem to follow" |
-| Account renewed | CS leadership | Email (digest) | Weekly | "[Account] renewed. ARR retained: [amount]. Expansion: [if any]" |
+| Account churned | CSM + manager, then CS leadership + CRO (after review) | Email | Same day | "[Account] churned. ARR lost: [amount]. Primary cause: [reason]. Post-mortem to follow" |
+| Account renewed | CS leadership (after review) | Email (digest) | Weekly | "[Account] renewed. ARR retained: [amount]. Expansion: [if any]" |
 | Milestone missed | CSM | Slack | Same day | "[Account] milestone overdue: [milestone name] by [days] days" |
 | Escalation stalled | CSM + manager | Slack | Same day | "Escalation [ID] for [account] stalled [days] days. Owner: [name]. No progress since [date]" |
+
+### Leadership Review
+
+Hold every notification or digest addressed to CS leadership, the CRO or anyone more senior until the CSM or their manager has reviewed it.
+
+1. Send the draft to the CSM and manager at the urgency shown in the table
+2. The reviewer checks the facts, adds context, and releases it. Review is for accuracy, not for hiding bad news
+3. If nobody has reviewed it within 4 working hours (1 hour for Immediate), remind the manager. Do not release it automatically
+4. Suppress it only if it is wrong or based on stale data, and log the reason
 
 ### Step 3: Format and Deliver
 
@@ -97,7 +110,7 @@ Each event maps to a notification rule that defines recipient, channel, urgency,
 ### Step 5: Log and Track
 
 For each notification:
-- Log: timestamp, event, recipient, channel, content
+- Log: timestamp, event, recipient, channel, content, and who reviewed it if it went to leadership
 - Track: was it acknowledged? (For Slack: was it read? For email: was it opened? If platform supports this)
 - Report: weekly notification volume per recipient, acknowledgement rate, most common event types
 
@@ -141,7 +154,10 @@ Owner: Jane Doe
 
 ## Handoff to Human
 
-This skill is fire-and-forget for the notification itself. Human decisions happen after delivery:
+Notifications to the CSM, manager and working teams go out without review. Notifications to leadership need a release first:
+- CSM or manager reviews and releases anything addressed to CS leadership or above
+
+After delivery:
 - CSM decides how to respond to each alert
 - Manager decides whether to intervene or let the CSM handle it
 - Leadership decides whether to redirect resources based on aggregate signals
@@ -175,3 +191,4 @@ This skill is fire-and-forget for the notification itself. Human decisions happe
 ## References
 
 - `references/notification-rules.md` -- Complete rule table, deduplication logic, suppression policies, and digest formatting
+- `references/human-decision-guide.md` -- How to review leadership-bound notifications and respond to the rest

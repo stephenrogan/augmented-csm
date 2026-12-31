@@ -25,7 +25,7 @@ Before escalating any request, verify what you are actually dealing with:
 
 | Decision | When to Use | Next Step |
 |----------|-------------|-----------|
-| **Champion** | High volume, high revenue weight, clear product gap, aligned with roadmap direction | Build the internal case with aggregated data. Present to product with revenue impact, account names, and the job-to-be-done |
+| **Champion** | High volume, high revenue weight, clear product gap, aligned with roadmap direction | Build the internal case with aggregated data. Present to product with the combined ARR of the requesting accounts, account names, and the job-to-be-done. Show one account's own ARR only if you approve it |
 | **Log and monitor** | Valid request but low volume or unclear demand pattern | Track in the system. Set a review threshold (e.g., revisit when 5+ accounts request, or when $500K+ ARR is attached). Do not champion weak signals |
 | **Redirect** | Request is actually a configuration, training, or workflow issue | Resolve with the customer. Close the request with documentation of the solution. This is a positive outcome -- the customer gets value faster than waiting for a feature build |
 | **Decline transparently** | Request conflicts with product direction, is not technically feasible, or serves too narrow a use case | Communicate honestly to the customer. Explain the reasoning. Offer alternatives where they exist. Customers respect honesty more than vague promises |
@@ -38,7 +38,7 @@ Every feature request deserves a response, even if the answer is "not now." The 
 
 ### Strategic account requests
 
-When a top-tier account requests a feature, the volume threshold does not apply in the same way. One strategic account asking is sufficient to champion -- but frame it as strategic relationship protection, not as a one-off accommodation. Product teams respond to pattern and revenue signals, not to "this customer is important." Quantify the risk: "This account represents $800K ARR and the champion has explicitly tied renewal to this capability."
+When a top-tier account requests a feature, the volume threshold does not apply in the same way. One strategic account asking is sufficient to champion -- but frame it as strategic relationship protection, not as a one-off accommodation. Product teams respond to pattern and revenue signals, not to "this customer is important." The figure below is one customer's revenue, so sharing it is your decision. The agent leaves it out unless you approve it. Quantify the risk: "This account represents $800K ARR and the champion has explicitly tied renewal to this capability."
 
 ### Requests that are already on the roadmap
 

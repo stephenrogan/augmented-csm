@@ -56,14 +56,22 @@ Each contact is classified into one or more types:
 
 ### Step 3: Compute Coverage Status
 
-For each contact, compare engagement recency to expected cadence:
+For each contact, compare engagement recency to expected cadence. The limits do not overlap, so each contact has exactly one status. If a contact has no set cadence, use 90 days. End users have no coverage status:
 
 | Status | Criteria | Interpretation |
 |--------|----------|---------------|
 | Active | Engaged within expected cadence for their stakeholder type | Relationship is being maintained |
-| Cooling | Last engagement is 1.5-2x the expected cadence | Relationship is drifting. Not yet a gap but heading there |
-| Gap | Last engagement is >2x expected cadence | Contact is not being managed. Coverage has lapsed |
-| Lost | No engagement in 90+ days across any channel | Contact may have left the company, changed roles, or fully disengaged |
+| Cooling | Last engagement is more than 1x and up to 2x the expected cadence | Relationship is drifting. Not yet a gap but heading there |
+| Gap | Last engagement is more than 2x the expected cadence, but not yet Lost | Contact is not being managed. Coverage has lapsed |
+| Lost | No engagement across any channel for more than 3x the expected cadence, and for more than 90 days | Contact may have left the company, changed roles, or fully disengaged |
+
+| Expected cadence | Cooling after | Gap after | Lost after |
+|------------------|---------------|-----------|------------|
+| Every 2 weeks | 14 days | 28 days | 90 days |
+| Monthly | 30 days | 60 days | 90 days |
+| Quarterly | 90 days | 180 days | 270 days |
+
+ra-engagement-tracker uses the same limits.
 
 ### Step 4: Identify Structural Risks
 

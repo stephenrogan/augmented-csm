@@ -2,7 +2,7 @@
 
 ## Your Role
 
-The QBR Deck Builder populates slides with data -- usage metrics, health trends, support history, value evidence, and benchmarks. Your job is to turn the data deck into a strategic conversation: deciding what story to tell, which data to emphasise, writing the recommendation slides, and preparing for the discussion. The agent fills the slides. You own the narrative.
+The QBR Deck Builder populates slides with data -- usage metrics, goal progress, support history, value evidence, and benchmarks. Health scores come separately, in private notes for you. Your job is to turn the data deck into a strategic conversation: deciding what story to tell, which data to emphasise, writing the recommendation slides, and preparing for the discussion. The agent fills the slides. You own the narrative.
 
 ## When You Will See This
 

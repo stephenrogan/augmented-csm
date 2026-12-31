@@ -13,3 +13,7 @@ Email (sent/received), calendar (meetings), calls (completed), support (ticket i
 - Champion: 2 weeks (enterprise), monthly (mid-market)
 - Economic Buyer: monthly (enterprise), quarterly (mid-market)
 - Executive Sponsor: quarterly
+- No cadence set: 90 days
+
+## Contact Limits
+Declining after 1x expected cadence, Gap after 2x, Lost after 3x (never before 90 days).

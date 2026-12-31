@@ -7,6 +7,8 @@
 3. **Frame the approach** -- expansion should feel like a natural extension of the value conversation
 4. **Decide** -- pursue now, nurture first, park, or override the health filter if you know better
 
+If the customer asked, the first three questions shape your reply, not whether you reply. Answer within 2 working days.
+
 ## Framing by Expansion Type
 
 - **Seat growth**: "Your team has outgrown the current setup -- let's make sure everyone has access"

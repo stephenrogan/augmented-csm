@@ -8,6 +8,7 @@
 - Integration: connections to other tools
 
 ## Ranking Criteria
+Each is scored 0 to 10, then weighted. See Step 4 of `SKILL.md` for the sums and a worked example.
 1. Unique accounts requesting (breadth)
 2. ARR weight of requesting accounts (revenue impact)
 3. Correlation with churn or health decline (retention impact)

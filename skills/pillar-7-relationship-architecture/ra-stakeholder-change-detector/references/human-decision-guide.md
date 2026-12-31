@@ -8,9 +8,10 @@ The Stakeholder Change Detector identifies when key contacts leave, join, change
 
 Stakeholder change alerts are triggered:
 
-1. **CRM contact update** -- when a contact record changes (new contact added, existing contact marked inactive, role change)
-2. **Engagement pattern shift** -- when a previously active contact suddenly goes dark, or a new contact appears in meeting attendance or support interactions
-3. **Weekly external scan** -- LinkedIn monitoring (if integrated) detects role changes, departures, or new hires among tracked contacts
+1. **Contact tells you** -- when someone says in a call or email that they or a colleague are leaving or moving
+2. **CRM contact update** -- when a contact record changes (new contact added, existing contact marked inactive, role change)
+3. **Engagement pattern shift** -- when a previously active contact suddenly goes dark, or a new contact appears in meeting attendance or support interactions
+4. **Weekly external scan** -- LinkedIn monitoring (if integrated) detects role changes, departures, or new hires among tracked contacts
 
 ## Decision Framework
 
@@ -23,7 +24,7 @@ Stakeholder change alerts are triggered:
 | **New decision-maker added** | Medium-High (opportunity or threat) | Within two weeks. Research before engaging |
 | **Power user departure** | Medium | Within the week. Assess adoption impact and identify replacement |
 | **Reorganisation affecting your buyers** | Variable | Assess within 48 hours, act within two weeks. Reorg signals can be positive or negative |
-| **Contact role change (lateral or promotion)** | Low-Medium | Within the month. Updated stakeholder map, adjusted engagement approach |
+| **Contact role change (lateral or promotion)** | Low-Medium, if they still work with this account | Within the month. Updated stakeholder map, adjusted engagement approach. **If they stop working with this account, treat it as a departure** and use the row for their type |
 
 ### 2. Assess impact
 

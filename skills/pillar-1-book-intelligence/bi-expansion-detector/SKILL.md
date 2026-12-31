@@ -18,6 +18,7 @@ This is a **detection and surfacing** skill. It identifies expansion signals and
 ## When to Run
 
 - **Scheduled**: Weekly scan across all accounts
+- **Triggered**: When a customer asks about more seats, users or features, in any channel
 - **Triggered**: When Usage Pattern Monitor flags breakout growth or when licence utilisation exceeds threshold
 - **On-demand**: When a human requests an expansion assessment for a specific account
 
@@ -34,9 +35,17 @@ Filter out any account with:
 
 Rationale: Asking an unhealthy customer to buy more is tone-deaf and damages trust. Fix the health first, then pursue expansion.
 
+**Exception: the customer asked.** A Customer Request signal always goes to the CSM, even if the account fails this filter. List the open problems next to it so the CSM can address them in the reply.
+
 ### Step 2: Evaluate Expansion Signals
 
 For each account that passes the health filter, check the following signals:
+
+**Customer Request Signal**
+- Trigger: A contact asks about more seats, users, features or products in a call, email, ticket or CSM note
+- Strength: High (the customer has said it)
+- Expansion type: Whatever they asked for
+- Evidence: Who asked, their words, date, channel, open problems on the account
 
 **Licence Utilisation Signal**
 - Trigger: Active users / purchased seats > 80% sustained for 30+ days
@@ -73,7 +82,7 @@ For each account that passes the health filter, check the following signals:
 For each account with one or more expansion signals:
 
 1. Sum the signal strength scores (High=3, Medium-High=2.5, Medium=2, Low=1)
-2. Apply a multiplier based on current health (health 70-80: 0.8x, 81-90: 1.0x, 91-100: 1.2x)
+2. Apply a multiplier based on current health (health 80 or below: 0.8x, above 80 to 90: 1.0x, above 90: 1.2x). A Customer Request goes to the top of the queue whatever its score
 3. Classify expansion type based on the dominant signal (licence utilisation points to seat growth, feature-gating points to tier upgrade, breadth growth points to cross-sell)
 
 If historical conversion data is available (signal-to-closed-expansion), use it to calibrate scores. See `references/conversion-calibration.md`. Default to the scoring above until calibration data is available.
@@ -81,6 +90,7 @@ If historical conversion data is available (signal-to-closed-expansion), use it 
 ### Step 4: Estimate Timing Window
 
 Based on the signal pattern:
+- Customer request: Immediate. The CSM replies within 2 working days
 - Licence utilisation >90%: Immediate opportunity (customer is likely already feeling the constraint)
 - Feature-gating hits accelerating: 30-60 day window (customer is exploring but has not made a decision)
 - Breadth growth in early stages: 60-90 day window (let the organic adoption mature before approaching commercially)
@@ -120,7 +130,7 @@ Based on the signal pattern:
 
 - Do not re-surface an expansion signal that has already been acknowledged by the CSM
 - If an expansion opportunity has been pursued and the customer declined, suppress for 90 days unless a new signal type appears
-- If an account's health drops below 70 after an expansion signal is surfaced, withdraw the signal and notify the CSM
+- If an account's health drops below 70 after an expansion signal is surfaced, withdraw the signal and notify the CSM. Never withdraw a Customer Request: add the health concern to it
 
 ## Output Format
 
@@ -138,6 +148,7 @@ Based on the signal pattern:
 
 | Condition | Routing | Urgency |
 |-----------|---------|---------|
+| Customer request | Direct alert to CSM | Same day |
 | Licence utilisation >90% sustained | Direct alert to CSM | This week |
 | Feature-gating acceleration | Weekly expansion digest | Next review cycle |
 | Breadth growth (new teams) | Weekly expansion digest | Next review cycle |
@@ -151,7 +162,7 @@ The human decides: pursue now, nurture first, or park. The human owns the timing
 - **High confidence** for licence utilisation (direct demand signal with minimal ambiguity)
 - **Medium confidence** for feature-gating and breadth growth (strong indicators but not guarantees of commercial readiness)
 - **Low confidence** for timing estimates without historical conversion data. Default to conservative timing
-- Cannot detect expansion readiness that exists only in relationship context (e.g., customer mentions budget availability in a call but usage data shows nothing unusual)
+- Cannot detect expansion readiness that exists only in relationship context (e.g., a contact mentions spare budget in a conversation that nobody logs)
 - The health filter is deliberately conservative. Some accounts below 70 health may still be expansion candidates if the health issue is isolated. The human can override
 
 ## Dependencies
@@ -161,6 +172,9 @@ The human decides: pursue now, nurture first, or park. The human owns the timing
 - `bi-usage-monitor` (breakout growth, usage depth/breadth signals)
 - CRM licence/contract data (utilisation calculation, contract age)
 - Product analytics (feature-gating events, user clustering)
+
+**Strongly recommended:**
+- Call notes, email, ticket and CRM note access (Customer Request signal). Without it, state that customer requests are not being monitored
 
 **Optional:**
 - `bi-risk-detector` (to suppress expansion on accounts with active risk)

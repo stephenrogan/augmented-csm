@@ -57,4 +57,4 @@ These thresholds define when a change in usage is "meaningful" versus normal var
 | Stable band | +/- 10% of baseline | No alert generated |
 | Moderate change | 10-25% from baseline | Logged but not alerted unless sustained |
 | Significant change | >25% from baseline | Alert generated immediately |
-| Sustained change | >10% for 3+ periods | Alert generated regardless of magnitude |
+| Sustained change | 3+ moves in the same direction, 10%+ in total | Alert generated even if no single period moved 10% |

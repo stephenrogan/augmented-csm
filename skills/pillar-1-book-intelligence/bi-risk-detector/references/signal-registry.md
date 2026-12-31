@@ -30,10 +30,10 @@ Each signal has:
 
 ### Usage Gradual Decline
 
-- **Detection**: Usage Pattern Monitor classifies 3+ consecutive declining periods on any tracked metric
+- **Detection**: Usage Pattern Monitor flags a gradual decline: 3+ periods in a row, each lower than the last, falling 10%+ in total
 - **Default severity**: 3
 - **Evidence**: Declining metric name, values over the period, baseline comparison, segment position
-- **Tuning**: 3 periods is the default. For daily metrics, this means 3 days (possibly too sensitive). For weekly metrics, 3 weeks (more reliable). Consider using weekly aggregation for this signal
+- **Tuning**: 3 periods and 10% are the defaults. Use weekly or monthly periods. Daily figures move too much for this signal
 
 ### Usage Sudden Drop
 
@@ -121,7 +121,44 @@ Each signal has:
 - **Evidence**: Invoice ID, amount, due date, days overdue
 - **Tuning**: Distinguish between administrative delays (common in enterprise procurement) and potential financial distress. If the account has a history of late payments that always resolve, reduce severity to 2
 
+### Customer Complaint
+
+- **Detection**: A contact expresses dissatisfaction with the product, service, billing or team in a call, email, ticket or CSM note
+- **Default severity**: 3
+- **Evidence**: Who said it, their words, date, whether anyone has replied
+- **Tuning**: Raise to 4 if it comes from the economic buyer or executive sponsor, or repeats an earlier complaint. An error of yours, such as a wrong invoice, counts even if it is small
+
+### Customer Downsizing or Site Closure
+
+- **Detection**: The customer mentions, or credible news reports, layoffs, an office or site closing, or a team that uses the product being cut
+- **Default severity**: 4
+- **Evidence**: What is changing, date, seats or users affected, source
+- **Tuning**: Raise to 5 if the affected team holds most of the active users. Reduce to 3 if it does not use the product
+
+### Onboarding Date Missed
+
+- **Detection**: An onboarding milestone is 5+ business days late
+- **Default severity**: 3
+- **Evidence**: Milestone, due date, days late, who it is waiting on
+- **Tuning**: Applies whoever caused the delay. If the cause is not known, say so
+
+### Long-Open P2 Ticket
+
+- **Detection**: A P2 ticket has been open for 14+ days
+- **Default severity**: 3
+- **Evidence**: Ticket ID, issue summary, days open, date of last update to the customer
+- **Tuning**: Raise to 4 if users have stopped using the affected feature or moved to a workaround outside the product
+
+### Quote or Proposal Unanswered
+
+- **Detection**: A quote or proposal sent to the customer has had no reply for 14+ days
+- **Default severity**: 3
+- **Evidence**: Document, amount, date sent, contact, follow-ups made
+- **Tuning**: For a renewal quote, combine with days to the decision date
+
 ## Adding New Signals
+
+If a concern keeps appearing in the unscored list, add it here.
 
 When adding a signal to the registry:
 1. Define the detection method clearly -- what data, what threshold, what logic

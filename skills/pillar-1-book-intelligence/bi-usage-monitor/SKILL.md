@@ -62,14 +62,18 @@ For each metric, classify the trend based on the account's own baseline:
 |---------------|----------|
 | Growing | >10% above 90-day rolling average for current period |
 | Stable | Within +/-10% of 90-day rolling average |
-| Declining | >10% below 90-day rolling average for current period |
+| Declining | >10% below 90-day rolling average for current period, or a Gradual Decline is detected (Step 5) |
+
+If a metric meets both Stable and Declining, classify it as Declining. The rolling average falls with the account, so a slow decline can look stable against it.
 
 ### Step 5: Detect Pattern Types
 
 Scan for these specific patterns, which carry different urgency and interpretation:
 
 **Gradual Decline**
-- Definition: 3+ consecutive declining measurement periods (daily or weekly depending on metric)
+- Definition: 3 or more periods in a row, each lower than the one before, with a total fall of 10% or more from the last period before the decline began
+- Compare each period with the previous one, not with the 90-day average. Use weekly or monthly periods, not daily
+- Example: monthly active users of 118, 111, 103, 94 is three falls in a row and 20% in total. No single month fell by more than 10%, but this is a gradual decline
 - Significance: Sustained disengagement. Not a blip -- something structural has changed
 - Alert urgency: High
 
@@ -137,6 +141,8 @@ Produce a per-account usage profile and, if a pattern is detected, an alert.
     "current_value": 12.3,
     "baseline_90d": 14.1,
     "consecutive_declining_periods": 4,
+    "value_before_decline": 14.6,
+    "total_change_pct": -15.8,
     "segment_position": "below_median"
   },
   "correlations": [
@@ -157,7 +163,7 @@ Produce a per-account usage profile and, if a pattern is detected, an alert.
 | Condition | Action | Urgency |
 |-----------|--------|---------|
 | Sudden drop (>25% single period) | Alert CSM with data integrity note -- verify before acting | Immediate |
-| Gradual decline (3+ periods) | Surface to CSM with correlation hypotheses | Same day |
+| Gradual decline (3+ falls in a row, 10%+ in total) | Surface to CSM with correlation hypotheses | Same day |
 | Adoption plateau (60+ days below median) | Flag for adoption review -- route to Product Adoption pillar | Weekly digest |
 | Breakout growth (>30% sustained) | Surface to CSM as expansion signal -- route to Expansion Detector | Weekly digest |
 

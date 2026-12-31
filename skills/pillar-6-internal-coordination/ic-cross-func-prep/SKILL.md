@@ -54,7 +54,7 @@ Determine from the calendar event or request:
 
 | Data Element | Source | Purpose |
 |-------------|--------|---------|
-| Renewal forecast | cm-renewal-forecaster | NRR projection with confidence intervals |
+| Renewal forecast | cm-renewal-forecaster | Forecast retention of renewing ARR, with confidence intervals. This is not company NRR |
 | At-risk accounts | bi-risk-detector + lo-renewal-manager | Accounts with renewal risk, sorted by ARR and urgency |
 | Intervention status | CSM input + CRM | What is being done about at-risk accounts |
 | Expansion pipeline | bi-expansion-detector + CRM opportunities | Active expansion deals with stage and probability |
@@ -90,7 +90,7 @@ Determine from the calendar event or request:
 |----------|-------------|---------------------|
 | CSM manager | Specific accounts, CSM judgment, relationship context | Portfolio-level financials, board metrics |
 | CRO/CFO | Revenue at risk, NRR trajectory, financial impact | Individual account details unless asked |
-| Product team | Usage data, feature requests, adoption patterns | Revenue data, commercial context (unless relevant to prioritisation) |
+| Product team | Usage data, feature requests, adoption patterns | One customer's ARR or commercial context, unless the CSM approves it. Combined ARR across several accounts is fine for ranking requests |
 | Cross-functional leadership | Escalation status, blockers, resource needs | Detailed account history, CSM-level metrics |
 | Executive team | Portfolio trends, NRR, strategic outlook | Operational details, individual escalations |
 
@@ -121,7 +121,7 @@ After the meeting (if CSM provides notes):
   "materials": {
     "renewal_forecast": {
       "source": "cm-renewal-forecaster",
-      "headline": "NRR forecast 95.6% for next 90 days. Down 0.3% from last week",
+      "headline": "Forecast retention of renewing ARR: 95.6% for next 180 days. Down 0.3 points from last week",
       "detail_included": true
     },
     "at_risk_accounts": {

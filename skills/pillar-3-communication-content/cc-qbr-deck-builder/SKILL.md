@@ -1,6 +1,6 @@
 ---
 name: cc-qbr-deck-builder
-description: Generates data-populated QBR presentation decks by pulling usage metrics, health data, support history, value evidence, and adoption analytics into a structured slide format by segment. Produces a deck the CSM customises with strategic narrative and recommendations. Use when asked to build a QBR deck, prepare business review slides, generate a customer presentation with data, populate a QBR template, or when lo-qbr-orchestrator triggers content preparation. Also triggers for questions about QBR content, business review presentations, customer-facing data decks, or quarterly review materials.
+description: Generates data-populated QBR presentation decks by pulling usage metrics, goal progress, support history, value evidence, and adoption analytics into a structured slide format by segment. Produces a deck the CSM customises with strategic narrative and recommendations. Use when asked to build a QBR deck, prepare business review slides, generate a customer presentation with data, populate a QBR template, or when lo-qbr-orchestrator triggers content preparation. Also triggers for questions about QBR content, business review presentations, customer-facing data decks, or quarterly review materials.
 license: MIT
 metadata:
   author: Stephen Rogan
@@ -11,9 +11,11 @@ metadata:
 
 # QBR Deck Builder
 
-Generates data-populated QBR decks by assembling usage metrics, health trends, support data, value evidence, and adoption analytics into a structured presentation. Part of the Communication & Content Production pillar.
+Generates data-populated QBR decks by assembling usage metrics, goal progress, support data, value evidence, and adoption analytics into a structured presentation. Part of the Communication & Content Production pillar.
 
 This is a **content assembly and generation** skill. It produces a data-rich deck that the CSM customises with narrative, strategic recommendations, and relationship-aware framing. The agent builds the evidence; the human tells the story.
+
+**Two outputs, kept apart:** the customer deck, and private notes for the CSM. Health scores, risk signals and internal assessments go in the private notes only, never on a slide or in its speaker notes.
 
 ## When to Run
 
@@ -29,7 +31,7 @@ Gather the complete data picture for the account:
 | Data Category | Source Skill | Specific Metrics Pulled |
 |-------------|-------------|----------------------|
 | Usage and adoption | bi-usage-monitor, pa-adoption-tracker | DAU/MAU, feature adoption breadth, key workflow completions, trend direction, period-over-period change |
-| Health | bi-health-score | Composite score, component breakdown, trajectory over last 2+ quarters |
+| Health (private CSM notes only) | bi-health-score | Composite score, component breakdown, trajectory over last 2+ quarters, date last updated |
 | Value delivered | pa-value-reporter | Headline metric, supporting evidence, time-to-value benchmarks, customer-defined KPI progress |
 | Benchmarks | pa-benchmark-engine | Account position vs. segment peers across key metrics |
 | Support | Support platform | Ticket volume, resolution time, CSAT, open issues, escalation history |
@@ -55,7 +57,7 @@ Gather the complete data picture for the account:
 | Slide | Content | Data Source | CSM Input Required |
 |-------|---------|------------|-------------------|
 | 1. Title and agenda | Meeting details, attendees, agenda items | Calendar, CRM | CSM may adjust agenda based on conversation goals |
-| 2. Executive summary | 3-5 bullet headline: health trajectory, value headline, key milestone, primary discussion topic | bi-health-score, pa-value-reporter | CSM writes the "so what" framing |
+| 2. Executive summary | 3-5 bullet headline: progress against the customer's own goals, value headline, key milestone, primary discussion topic | lo-milestone-tracker, pa-value-reporter | CSM writes the "so what" framing |
 | 3. Relationship overview | Key events since last QBR, milestones achieved, stakeholder changes | lo-milestone-tracker, ra-stakeholder-mapper | CSM adds context on relationship dynamics |
 | 4-5. Usage and adoption | Usage trend charts, feature adoption breadth, peer comparison | bi-usage-monitor, pa-adoption-tracker, pa-benchmark-engine | CSM highlights what matters to this customer |
 | 6. Value delivered | Headline metric, supporting evidence, ROI calculation | pa-value-reporter | CSM validates methodology and framing |
@@ -88,7 +90,7 @@ Before delivering the deck:
 |------|-------|------------|
 | Data freshness | All data within 7 days of QBR date | Flag stale sources. Pull fresh data if possible |
 | Data accuracy | Spot-check 3 key numbers against CRM source | If discrepancy found, investigate before delivering |
-| Customer-safe | No internal terminology (risk scores, internal notes, CSM assessments) visible | Strip all internal-only data. This is a customer-facing deck |
+| Customer-safe | No health score, risk score, internal note or CSM assessment on any slide, chart or speaker note | Strip all internal-only data. This is a customer-facing deck |
 | Completeness | All template slides populated (except CSM-input slides) | Flag any slide with missing data. Provide the slide with a "data unavailable" note rather than omitting it |
 | Readability | Charts are labelled, numbers are formatted, slide titles are descriptive (not just "Usage") | Reformat any chart that requires explanation to understand |
 | Strategic slides | CSM-input slides are clearly marked as placeholders | The agent should never fill in the strategic recommendation slide with generic advice |
@@ -108,11 +110,14 @@ Before delivering the deck:
     "oldest_data_point": "2026-04-09"
   },
   "content_summary": {
-    "health": { "score": 74, "trend": "improving", "vs_last_qbr": "+6" },
+    "goal_progress": { "goal": "Cut manual reporting by 50% by June", "current": "38%", "last_qbr": "21%" },
     "usage": { "dau_mau": 0.42, "feature_breadth": 0.65, "trend": "growing" },
     "value": { "headline": "340 hours saved this quarter", "vs_prior_quarter": "+22%" },
     "support": { "tickets": 12, "avg_resolution_hours": 4.2, "csat": 4.6 },
     "benchmark_position": "Above average across key metrics. Top quartile in workflow completions"
+  },
+  "private_csm_notes": {
+    "health": { "score": 74, "trend": "improving", "vs_last_qbr": "+6", "last_updated": "2026-04-08" }
   },
   "csm_action_required": [
     "Write strategic recommendations (slide 9)",
@@ -146,7 +151,8 @@ Before delivering the deck:
 ## Dependencies
 
 **Required:**
-- bi-health-score (health data for trajectory slides)
+- bi-health-score (health data for the private CSM notes, not for slides)
+- lo-milestone-tracker (success plan and goal progress for the executive summary)
 - bi-usage-monitor (usage data for adoption slides)
 - pa-value-reporter (value evidence for ROI slides)
 - CRM API (contract data, account context)
@@ -154,7 +160,6 @@ Before delivering the deck:
 **Strongly recommended:**
 - pa-adoption-tracker (feature-level adoption for depth)
 - pa-benchmark-engine (peer comparison data)
-- lo-milestone-tracker (success plan progress)
 - Support platform (support summary data)
 - ic-feature-request-tracker (roadmap update status)
 - ra-engagement-tracker (engagement context for relationship slides)
