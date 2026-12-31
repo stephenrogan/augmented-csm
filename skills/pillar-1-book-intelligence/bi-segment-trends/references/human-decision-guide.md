@@ -12,6 +12,10 @@ Segment trend reports surface under three conditions:
 2. **Triggered** -- a segment metric deviated significantly from baseline (e.g., mid-market churn rate spiked 2x)
 3. **On-demand** -- you or leadership requested a segment-level view
 
+## Before It Goes to Leadership
+
+If you are the reviewer, nothing in this report reaches CS leadership, the CRO or the CFO until you release it. Work through the first two checks below, correct anything that is wrong, add the context the data cannot show, then release it. Bad news still goes. Hold it back only if it is wrong or based on stale data, and record why.
+
 ## How to Read a Segment Trend
 
 ### 1. Validate the signal
