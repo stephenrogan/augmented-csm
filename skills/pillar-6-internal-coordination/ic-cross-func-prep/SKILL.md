@@ -54,7 +54,7 @@ Determine from the calendar event or request:
 
 | Data Element | Source | Purpose |
 |-------------|--------|---------|
-| Renewal forecast | cm-renewal-forecaster | Forecast retention of renewing ARR, with confidence intervals. This is not company NRR |
+| Renewal forecast | cm-renewal-forecaster | Forecast retention of renewing ARR, with optimistic and pessimistic scenarios. This is not company NRR |
 | At-risk accounts | bi-risk-detector + lo-renewal-manager | Accounts with renewal risk, sorted by ARR and urgency |
 | Intervention status | CSM input + CRM | What is being done about at-risk accounts |
 | Expansion pipeline | bi-expansion-detector + CRM opportunities | Active expansion deals with stage and probability |

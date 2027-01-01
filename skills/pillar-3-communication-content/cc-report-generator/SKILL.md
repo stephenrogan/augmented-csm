@@ -52,7 +52,7 @@ This is a **data aggregation and formatting** skill. It pulls from across the sk
 | Data Element | Source | Metric |
 |-------------|--------|--------|
 | Team portfolio health | bi-health-score (aggregated) | Health distribution across the team, per-CSM breakdown |
-| Renewal forecast | cm-renewal-forecaster | Forecast retention of renewing ARR (not company NRR), confidence interval, period-over-period trend |
+| Renewal forecast | cm-renewal-forecaster | Forecast retention of renewing ARR (not company NRR), optimistic and pessimistic scenarios, period-over-period trend |
 | Churn and expansion | CRM + bi-expansion-detector | ARR lost, ARR expanded, net change, trailing 30 days |
 | Process metrics | lo-check-in-scheduler + lo-sla-monitor | Touchpoint cadence compliance, QBR completion rate, SLA adherence |
 | Escalation summary | ic-escalation-router | Active escalations, resolution time, stall rate |
