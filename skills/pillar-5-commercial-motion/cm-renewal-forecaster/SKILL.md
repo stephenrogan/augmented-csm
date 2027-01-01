@@ -61,9 +61,13 @@ Aggregate individual account probabilities into portfolio-level projections:
 | Expected churn ARR | Sum of (account ARR * (1 - renewal probability)) |
 | Expected expansion ARR | Sum of (expansion opportunity value * expansion probability) for accounts with both renewal and expansion |
 | Forecast retention of renewing ARR | (Expected retained ARR + Expected expansion ARR) / Total renewing ARR |
-| Optimistic scenario (80% CI) | Assume all Watch accounts renew, At Risk accounts at 60%, Critical at 25% |
-| Pessimistic scenario (80% CI) | Assume Watch accounts at 60%, At Risk at 30%, Critical at 5% |
+| Optimistic scenario | For each account, use the higher of its computed probability and its class value: Watch 90%, At Risk 60%, Critical 25%. On Track stays as computed |
+| Pessimistic scenario | For each account, use the lower of its computed probability and its class value: Watch 60%, At Risk 30%, Critical 5%. On Track stays as computed |
 | Most likely scenario | Use the computed probabilities as-is |
+
+**The scenarios are fixed assumptions, not a statistical range.** Do not give them a confidence level. Keep expected expansion the same in all three. Taking the higher or lower value account by account keeps the scenarios in order, so check that pessimistic <= most likely <= optimistic before you report. Neither scenario tests the loss of an On Track account.
+
+**Check the total.** The retained ARR you report must equal the sum of ARR * probability across the accounts. When you show a probability for a class, weight it by ARR so a reader can multiply it back to the total.
 
 **This is not company NRR.** It covers only the customers renewing in the period. Company NRR covers the whole customer base. The two can differ widely, so never put them side by side or compare them without saying this. To project company NRR, use the starting ARR of every customer as the base.
 
@@ -81,6 +85,8 @@ Flag accounts where intervention could meaningfully change the forecast:
 
 ### Step 5: Generate Forecast Report
 
+The figures below are invented. They reconcile: 2,100,000 * 0.94 + 680,000 * 0.72 + 340,000 * 0.41 + 80,000 * 0.13 = 2,613,400 retained. Adding 180,000 of expected expansion and dividing by 3,200,000 gives 0.873. In this example no account's own probability falls outside its class values, so each scenario uses the class value for every Watch, At Risk and Critical account.
+
 ```json
 {
   "forecast_date": "2026-03-10",
@@ -91,19 +97,19 @@ Flag accounts where intervention could meaningfully change the forecast:
   },
   "forecast": {
     "most_likely": {
-      "retained_arr": 2880000,
-      "churn_arr": 320000,
+      "retained_arr": 2613400,
+      "churn_arr": 586600,
       "expansion_arr": 180000,
-      "renewing_arr_retention": 0.956
+      "renewing_arr_retention": 0.873
     },
-    "optimistic": { "renewing_arr_retention": 0.982 },
-    "pessimistic": { "renewing_arr_retention": 0.921 }
+    "optimistic": { "retained_arr": 2810000, "renewing_arr_retention": 0.934 },
+    "pessimistic": { "retained_arr": 2488000, "renewing_arr_retention": 0.834 }
   },
   "by_classification": {
-    "on_track": { "count": 28, "arr": 2100000, "avg_probability": 0.94 },
-    "watch": { "count": 8, "arr": 680000, "avg_probability": 0.72 },
-    "at_risk": { "count": 4, "arr": 340000, "avg_probability": 0.41 },
-    "critical": { "count": 2, "arr": 80000, "avg_probability": 0.13 }
+    "on_track": { "count": 28, "arr": 2100000, "arr_weighted_probability": 0.94 },
+    "watch": { "count": 8, "arr": 680000, "arr_weighted_probability": 0.72 },
+    "at_risk": { "count": 4, "arr": 340000, "arr_weighted_probability": 0.41 },
+    "critical": { "count": 2, "arr": 80000, "arr_weighted_probability": 0.13 }
   },
   "actionable_accounts": [
     {
@@ -113,7 +119,7 @@ Flag accounts where intervention could meaningfully change the forecast:
       "notice_date": null,
       "days_to_decision": 66,
       "classification": "at_risk",
-      "probability": 0.45,
+      "probability": 0.30,
       "category": "saveable_at_risk",
       "top_risk": "Champion departed February, usage declining since",
       "intervention_opportunity": "New VP Engineering hired last week -- window to establish relationship before renewal window",
@@ -135,7 +141,7 @@ Flag accounts where intervention could meaningfully change the forecast:
 |---------------|-----------------|----------------------|
 | Forecast review | Full forecast with scenarios and actionable accounts | Whether the probabilities match their qualitative intelligence. CSM managers override individual account probabilities based on relationship context |
 | Resource allocation | Actionable accounts ranked by save potential and ARR | Which accounts to invest save effort in, given limited CSM capacity |
-| Executive communication | Forecast with confidence intervals | How to present the forecast to the CRO/CFO -- which scenario to emphasise, what narrative to frame around the numbers |
+| Executive communication | Forecast with three scenarios and the assumptions behind them | How to present the forecast to the CRO/CFO -- which scenario to emphasise, what narrative to frame around the numbers |
 | Expansion timing | Accounts with both renewal and expansion signals | Whether to pursue expansion at renewal (efficient) or separate the conversations (less risky) |
 
 ## Confidence and Limitations
@@ -146,7 +152,7 @@ Flag accounts where intervention could meaningfully change the forecast:
 - **Low confidence** for accounts with limited data history (<6 months) or accounts where the risk is purely relationship-based with no data signal
 - Probability estimates should be treated as directional, not precise. "75% renewal probability" means "more likely than not with moderate risk," not a guarantee
 - The forecast does not account for portfolio-level events (pricing changes, product launches, market shifts) that may move multiple renewals simultaneously. The human must factor these in
-- The optimistic/pessimistic scenarios are bounded estimates, not worst-case/best-case. True worst case (major product failure, market crash) is outside the model
+- The optimistic and pessimistic scenarios are fixed assumptions. They are not a confidence interval, and they are not the best and worst case. A true worst case (major product failure, market crash) is outside the model
 
 ## Dependencies
 
